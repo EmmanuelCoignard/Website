@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Gamel Trophy: Robot Suiveur | Emmanuel Coignard</title>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../styles.css?v=craftsman_v4">
+    <style>
+        .project-detail-hero {
+            padding-top: 8.5rem;
+            padding-bottom: 4rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius-full);
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            transition: all var(--transition-fast);
+        }
+        .back-link:hover {
+            transform: translateX(-4px);
+            background: var(--accent-gradient);
+            color: white;
+        }
+        .project-main-banner {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0 2.5rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+        .presentation-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin: 2rem 0;
+        }
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: transform var(--transition-fast);
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-glow);
+        }
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+        .schematic-img {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            margin-top: 1rem;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .spec-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+        }
+        .spec-box-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .code-block-container {
+            background: #0d1117;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            margin-top: 2rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+            overflow-x: auto;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            background: #0d1117;
+            z-index: 10;
+        }
+        .tech-badge-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0 2rem 0;
+        }
+        .schematics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .schematic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        @media (max-width: 900px) {
+            .schematics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <header>
+        <nav class="navbar">
+            <a href="../index.html" class="brand-logo">EC</a>
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+                    <i class="bi bi-sun-fill"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container project-detail-hero">
+        <a href="../index.html#projects" class="back-link">
+            <i class="bi bi-arrow-left"></i> <span data-i18n="back_to_projects">Volver a Proyectos</span>
+        </a>
+
+        <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Gamel Trophy 2025/2026 • IUT de Cachan (GEII)</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="gamel_title">Projet Gamel Trophy: Robot Suiveur "La Gamelle"</h1>
+        <p class="hero-subtitle" data-i18n="gamel_subtitle">Robot móvil autónomo de alta velocidad con 5 sensores IR, circuito impreso PCB en KiCad y control proporcional-derivativo (PD)</p>
+
+        <div class="tech-badge-bar">
+            <span class="tag">Gamel Trophy 2025/2026</span>
+            <span class="tag">Temps Homologation: ~19s</span>
+            <span class="tag">MPLAB XC8 (C)</span>
+            <span class="tag">KiCad PCB</span>
+            <span class="tag">5x CNY70 IR Sensors</span>
+            <span class="tag">MOSFET IRL510 Hacheur</span>
+            <span class="tag">Asservissement PD</span>
+        </div>
+
+        <!-- 1. PRESENTACIÓN GENERAL DEL ROBOT -->
+        <section class="section" style="padding-top: 1rem;">
+            <h2 class="section-title" style="text-align: left;" data-i18n="robot_pres_heading">1. Présentation du Robot "La Gamelle"</h2>
+            
+            <img src="../assets/gamel_p1_img2.jpeg" alt="Robot La Gamelle - Gamel Trophy IUT de Cachan" class="project-main-banner">
+
+            <div class="presentation-box">
+                <h3 class="box-title" style="margin-top: 0; font-size: 1.4rem;">
+                    <i class="bi bi-robot"></i> <span data-i18n="robot_about_title">Qu'est-ce que "La Gamelle" ?</span>
+                </h3>
+                <p class="section-desc" style="text-align: left; color: var(--text-primary); margin-bottom: 1.25rem;" data-i18n="robot_about_p1">
+                    "La Gamelle" est le surnom donné à l'IUT de Cachan au robot suiveur de ligne autonome conçu spécialement pour participer aux épreuves emblématiques du Gamel Trophy.
+                </p>
+                <p class="section-desc" style="text-align: left; color: var(--text-secondary);" data-i18n="robot_about_p2">
+                    Le robot intègre une structure matérielle complète comprenant un châssis mobile motorisé à courant continu, un écran LCD, une carte capteurs à 5 canaux infrarouges, un bouton FDC, un jack de sécurité et une carte hacheur à MOSFETs IRL510.
+                </p>
+            </div>
+
+            <!-- VIDEO DEMO BOX -->
+            <div class="presentation-box" style="padding: 1.75rem; text-align: center;">
+                <h3 class="box-title" style="margin-top: 0; font-size: 1.3rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.65rem;">
+                    <i class="bi bi-play-circle-fill" style="color: var(--accent-primary);"></i>
+                    <span data-i18n="video_demo_title">Démonstration en Vidéo — Homologation sur Piste (~19s)</span>
+                </h3>
+                <video controls preload="metadata" style="width: 100%; max-height: 520px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: #000; box-shadow: var(--shadow-lg);">
+                    <source src="../assets/robot_demo_video.mov" type="video/mp4">
+                    <source src="../assets/robot_demo_video.mov" type="video/quicktime">
+                    Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+            </div>
+        </section>
+
+        <!-- 2. ARCHITECTURE MATÉRIELLE & SCHÉMAS KICAD -->
+        <section class="section" style="padding-top: 0;">
+            <h2 class="section-title" style="text-align: left;" data-i18n="hardware_arch_heading">2. Architecture Électronique & Schémas KiCad</h2>
+            
+            <div class="presentation-box" style="margin-bottom: 2rem;">
+                <h3 class="box-title" style="margin-top: 0;">
+                    <i class="bi bi-diagram-3-fill"></i> <span data-i18n="synoptique_heading">Schéma Synoptique du Système</span>
+                </h3>
+                <p class="section-desc" style="text-align: left; font-size: 1.05rem; margin-bottom: 1.5rem;" data-i18n="synoptique_desc">
+                    L'architecture globale relie une batterie 12V au plomb, alimentant directement la carte hacheur et abaissée à 5V via des régulateurs 7805 pour le microcontrôleur et les capteurs.
+                </p>
+                <img src="../assets/gamel_p8_img1.png" alt="Schéma Synoptique La Gamelle" class="schematic-img" style="background: #ffffff; padding: 1rem; border-radius: var(--radius-md);">
+            </div>
+
+            <div class="schematics-grid">
+                <div class="schematic-card">
+                    <h3 class="box-title" style="font-size: 1.2rem;">
+                        <i class="bi bi-motherboard"></i> <span data-i18n="line_kicad1_title">Carte Capteur (KiCad)</span>
+                    </h3>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="line_kicad1_desc">
+                        Conception du schéma sur KiCad intégrant 5 capteurs infrarouges CNY70, des résistances de pull-up et un régulateur de tension 7805.
+                    </p>
+                    <img src="../assets/gamel_p11_img1.png" alt="Schéma Carte Capteur KiCad" class="schematic-img">
+                </div>
+
+                <div class="schematic-card">
+                    <h3 class="box-title" style="font-size: 1.2rem;">
+                        <i class="bi bi-cpu-fill"></i> <span data-i18n="line_kicad2_title">Carte Hacheur (KiCad)</span>
+                    </h3>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="line_kicad2_desc">
+                        Circuit de puissance basé sur des MOSFETs IRL510 permettant de contrôler la vitesse des moteurs 12V via les signaux PWM du microcontrôleur.
+                    </p>
+                    <img src="../assets/gamel_p13_img1.png" alt="Schéma Carte Hacheur KiCad" class="schematic-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SPÉCIFICATIONS TECHNIQUES & CODE EN BAS -->
+        <section class="section" style="padding-top: 0;">
+            <h2 class="section-title" style="text-align: left;" data-i18n="bottom_specs_heading">3. Spécifications Techniques & Code C Embarqué</h2>
+            
+            <div class="specs-grid">
+                <div class="spec-box">
+                    <div class="spec-box-title">
+                        <i class="bi bi-eye-fill"></i> <span data-i18n="line_spec1_title">Capteurs Optiques CNY70</span>
+                    </div>
+                    <p data-i18n="line_spec1_desc">Disposés sous le châssis à moins de 10 mm du sol. 3 capteurs centraux pour le suivi de ligne continu et 2 capteurs extérieurs pour la détection des raccourcis à 90°.</p>
+                </div>
+
+                <div class="spec-box">
+                    <div class="spec-box-title">
+                        <i class="bi bi-lightning-charge-fill"></i> <span data-i18n="line_spec2_title">Commande Moteurs Hacheur</span>
+                    </div>
+                    <p data-i18n="line_spec2_desc">Contrôle individuel des deux moteurs 12V à courant continu par modulation de largeur d'impulsion (PWM/MLI) générée par le compilateur XC8 sur MPLAB.</p>
+                </div>
+
+                <div class="spec-box">
+                    <div class="spec-box-title">
+                        <i class="bi bi-calculator-fill"></i> <span data-i18n="line_spec3_title">Asservissement PD & Normalisation</span>
+                    </div>
+                    <p data-i18n="line_spec3_desc">Calcul d'erreur, normalisation dynamique (0-100), filtrage numérique par variance et correction Proportionnelle-Dérivée.</p>
+                    <p style="font-family: 'Fira Code', monospace; font-size: 0.88rem; color: var(--accent-primary); margin-top: 0.5rem; background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: var(--radius-sm);">
+                        Correction = C0 * erreur + Kd * (erreur - erreur_pre)
+                    </p>
+                </div>
+
+                <div class="spec-box">
+                    <div class="spec-box-title">
+                        <i class="bi bi-signpost-split-fill"></i> <span data-i18n="line_spec4_title">Algorithme de Raccourcis</span>
+                    </div>
+                    <p data-i18n="line_spec4_desc">Détection sélective des raccourcis à gauche par le capteur LG avec temporisation de 0.25s anti-croisement et coupure du moteur intérieur pour virage à 90°.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">Emmanuel Coignard</div>
+            <p data-i18n="footer_text">© 2026 Emmanuel Coignard. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../app.js"></script>
+</body>
+</html>

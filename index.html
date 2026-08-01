@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio interactivo de Emmanuel Coignard — Estudiante en ingeniería electrónica e informática industrial (GEII), IUT de Cachan. Buscando prácticas profesionales.">
+    <meta name="keywords" content="Emmanuel Coignard, GEII, IUT de Cachan, Robotique, Automatique, C, Python, KiCad, PCB, Resume, CV, Portfolio">
+    <meta name="author" content="Emmanuel Coignard">
+    <meta property="og:title" content="Emmanuel Coignard | Portfolio GEII">
+    <meta property="og:description" content="Estudiante en ingeniería electrónica e informática industrial — ESP32, KiCad, C, SolidWorks.">
+    <title>Emmanuel Coignard | Ingeniería Eléctrica & Sistemas Embebidos</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=v6">
+</head>
+<body>
+
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress"></div>
+
+    <!-- Dynamic Background Glows -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header id="site-header">
+        <nav class="navbar">
+            <a href="#about" class="brand-logo">EC</a>
+
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="nav_about">Sobre mí</a></li>
+                <li><a href="#projects" data-i18n="nav_projects">Proyectos</a></li>
+                <li><a href="#timeline" data-i18n="nav_timeline">Formación &amp; Exp.</a></li>
+                <li><a href="#skills" data-i18n="nav_skills">Habilidades</a></li>
+                <li><a href="#languages" data-i18n="nav_languages">Idiomas</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-selector" role="group" aria-label="Seleccionar idioma">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+                <button id="theme-toggle" class="theme-toggle-btn" title="Cambiar tema" aria-label="Cambiar tema">
+                    <i class="bi bi-sun-fill"></i>
+                </button>
+
+                <button id="mobile-menu-toggle" class="mobile-menu-btn" title="Menú" aria-label="Abrir menú de navegación" aria-expanded="false">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="navigation" aria-label="Navegación móvil">
+            <a href="#about" data-i18n="nav_about" onclick="closeMobileNav()">Sobre mí</a>
+            <a href="#projects" data-i18n="nav_projects" onclick="closeMobileNav()">Proyectos</a>
+            <a href="#timeline" data-i18n="nav_timeline" onclick="closeMobileNav()">Formación &amp; Exp.</a>
+            <a href="#skills" data-i18n="nav_skills" onclick="closeMobileNav()">Habilidades</a>
+            <a href="#languages" data-i18n="nav_languages" onclick="closeMobileNav()">Idiomas</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ═══════════ HERO SECTION ═══════════ -->
+        <section id="about" class="hero">
+            <div class="hero-content reveal-up">
+                <div class="hero-status-badge">
+                    <span class="pulse-dot"></span>
+                    <span data-i18n="status_badge">Buscando prácticas en GEII</span>
+                </div>
+
+                <div class="hero-greeting" data-i18n="hero_greeting">Hola, soy</div>
+                <h1 class="hero-title">Emmanuel <br><span>Coignard</span></h1>
+                <h2 class="hero-subtitle" data-i18n="hero_subtitle">Estudiante en ingeniería electrónica e informática industrial</h2>
+
+                <p class="hero-desc" data-i18n="hero_desc">
+                    Apasionado por la robótica, la programación en C/Python, el diseño de microcontroladores y autómatas en la IUT de Cachan. Buscando activamente prácticas profesionales.
+                </p>
+
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="bi bi-code-slash"></i>
+                        <span data-i18n="btn_projects">Ver Proyectos</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label" data-i18n="stat_projects">Proyectos</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label" data-i18n="stat_languages">Idiomas</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-number">12+</span>
+                        <span class="stat-label" data-i18n="stat_tools">Herramientas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Photo -->
+            <div class="hero-image-wrapper reveal-up" style="animation-delay: 0.15s">
+                <div class="profile-photo-wrap">
+                    <img src="assets/profile.jpg"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                         alt="Emmanuel Coignard"
+                         class="profile-photo"
+                         loading="eager">
+                    <div class="profile-photo-fallback" style="display:none">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Hint -->
+            <div class="scroll-hint" aria-hidden="true">
+                <div class="scroll-hint-line"></div>
+                <i class="bi bi-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ═══════════ CONTACT STRIP ═══════════ -->
+        <section class="contact-strip" aria-label="Información de contacto">
+            <div class="contact-card reveal-up">
+                <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                <div class="contact-info">
+                    <label data-i18n="contact_phone">Teléfono</label>
+                    <a href="tel:0759387929">07 59 38 79 29</a>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('0759387929', 'contact_phone')" title="Copiar teléfono" aria-label="Copiar teléfono">
+                    <i class="bi bi-copy"></i>
+                </button>
+            </div>
+
+            <div class="contact-card reveal-up" style="animation-delay:0.1s">
+                <div class="contact-icon"><i class="bi bi-envelope-at-fill"></i></div>
+                <div class="contact-info">
+                    <label data-i18n="contact_email">Email</label>
+                    <a href="mailto:emmanuelcoignardfr@gmail.com">emmanuelcoignardfr@gmail.com</a>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('emmanuelcoignardfr@gmail.com', 'contact_email')" title="Copiar email" aria-label="Copiar email">
+                    <i class="bi bi-copy"></i>
+                </button>
+            </div>
+
+            <div class="contact-card reveal-up" style="animation-delay:0.2s">
+                <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div class="contact-info">
+                    <label data-i18n="contact_address">Ubicación</label>
+                    <span>Cachan (94), Francia</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ PROJECTS ═══════════ -->
+        <section id="projects" class="section">
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="section_projects_tag">Portafolio</span>
+                <h2 class="section-title" data-i18n="section_projects_title">Proyectos de Ingeniería</h2>
+                <p class="section-desc" data-i18n="section_projects_desc">Haz clic en cada proyecto para abrir su página individual dedicada.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <a href="projects/triage-station.html" class="project-card reveal-up">
+                    <div class="project-num">01</div>
+                    <div class="project-img-container">
+                        <img src="assets/project_triage.jpg" alt="Estación de triaje automatizada" class="project-img" loading="lazy">
+                        <span class="project-badge">2026</span>
+                        <div class="project-img-overlay">
+                            <span data-i18n="proj_details_btn">Ver detalles</span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title" data-i18n="proj_1_title">Estación de Triaje &amp; Brazo Robótico</h3>
+                        <div class="project-location" data-i18n="proj_1_location">IUT de Cachan (94) | 2026</div>
+                        <ul class="project-list">
+                            <li data-i18n="proj_1_l1">Sistema completo: Robot Zumo (ESP32) + Brazo Robótico (Autómata WAGO CC100).</li>
+                            <li data-i18n="proj_1_l2">Triaje automático por color (I2C U009) y servomotores Dynamixel.</li>
+                            <li data-i18n="proj_1_l3">Diseño de tarjetas PCB en KiCad, gabinete de control y modelado 3D en SolidWorks.</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="tag">ESP32</span>
+                            <span class="tag">WAGO CC100</span>
+                            <span class="tag">KiCad</span>
+                            <span class="tag tag-btn"><i class="bi bi-arrow-right"></i> <span data-i18n="proj_details_btn">Ver detalles</span></span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="projects/line-follower-robot.html" class="project-card reveal-up" style="animation-delay:0.1s">
+                    <div class="project-num">02</div>
+                    <div class="project-img-container">
+                        <img src="assets/project_robot.jpg" alt="Robot seguidor de línea La Gamelle" class="project-img" loading="lazy">
+                        <span class="project-badge">2025 – 2026</span>
+                        <div class="project-img-overlay">
+                            <span data-i18n="proj_details_btn">Ver detalles</span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title" data-i18n="proj_2_title">Proyecto Gamel Trophy: Robot Seguidor "La Gamelle"</h3>
+                        <div class="project-location" data-i18n="proj_2_location">IUT de Cachan (94) | 2025 – 2026</div>
+                        <ul class="project-list">
+                            <li data-i18n="proj_2_l1">Gamel Trophy: Robot autónomo sobre pista negra (~19s homologación).</li>
+                            <li data-i18n="proj_2_l2">Diseño KiCad: Tarjeta de Sensores (5x CNY70) y Tarjeta de Potencia (IRL510).</li>
+                            <li data-i18n="proj_2_l3">MPLAB XC8: Máquina de estados, control PD y toma de atajos a 90°.</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="tag">MPLAB XC8</span>
+                            <span class="tag">KiCad PCB</span>
+                            <span class="tag">CNY70 IR</span>
+                            <span class="tag tag-btn"><i class="bi bi-arrow-right"></i> <span data-i18n="proj_details_btn">Ver detalles</span></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ═══════════ TIMELINE ═══════════ -->
+        <section id="timeline" class="section">
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="section_timeline_tag">Trayectoria</span>
+                <h2 class="section-title" data-i18n="section_timeline_title">Formación &amp; Experiencia</h2>
+                <p class="section-desc" data-i18n="section_timeline_desc">Mi recorrido académico y profesional en ingeniería eléctrica e informática.</p>
+            </div>
+
+            <div class="timeline-grid">
+                <!-- Education -->
+                <div class="timeline-column reveal-up">
+                    <div class="timeline-column-header">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span data-i18n="header_education">Formación Académica</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date" data-i18n="edu_1_date">2025 - 2028</span>
+                                <h3 class="timeline-role" data-i18n="edu_1_title">BUT Génie Électrique et Informatique Industrielle</h3>
+                                <div class="timeline-org" data-i18n="edu_1_org">IUT de Cachan (94)</div>
+                                <p data-i18n="edu_1_detail">Especialización en robótica, sistemas embebidos, autómatas programables y microcontroladores.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date" data-i18n="edu_2_date">2024</span>
+                                <h3 class="timeline-role" data-i18n="edu_2_title">Bachillerato Científico</h3>
+                                <div class="timeline-org" data-i18n="edu_2_org">Liceo Sagrado Corazón, Valencia, Venezuela</div>
+                                <p data-i18n="edu_2_detail">Bachillerato científico orientado a matemáticas y ciencias físicas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="timeline-column reveal-up" style="animation-delay:0.12s">
+                    <div class="timeline-column-header">
+                        <i class="bi bi-briefcase-fill"></i>
+                        <span data-i18n="header_experience">Experiencia Profesional</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date" data-i18n="exp_1_date">Sept. 2023 – Jul. 2024</span>
+                                <h3 class="timeline-role" data-i18n="exp_1_title">Tutor de Matemáticas</h3>
+                                <div class="timeline-org" data-i18n="exp_1_org">Liceo Sagrado Corazón</div>
+                                <ul class="timeline-list">
+                                    <li data-i18n="exp_1_l1">Organización de clases de apoyo pedagógico.</li>
+                                    <li data-i18n="exp_1_l2">Elaboración de guías prácticas de ejercicios.</li>
+                                    <li data-i18n="exp_1_l3">Acompañamiento pedagógico con alumnos de secundaria.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ SKILLS ═══════════ -->
+        <section id="skills" class="section">
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="section_skills_tag">Conocimientos</span>
+                <h2 class="section-title" data-i18n="section_skills_title">Habilidades Técnicas</h2>
+                <p class="section-desc" data-i18n="section_skills_desc">Software, lenguajes de programación y herramientas de ingeniería.</p>
+            </div>
+
+            <div class="skills-filter-bar reveal-up">
+                <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+                <button class="filter-btn" data-filter="programming" data-i18n="filter_prog">Programación</button>
+                <button class="filter-btn" data-filter="cad" data-i18n="filter_cad">CAD / PCB</button>
+                <button class="filter-btn" data-filter="tools" data-i18n="filter_tools">Herramientas</button>
+            </div>
+
+            <div class="skills-organized-grid">
+                <!-- Group 1: Programming -->
+                <div class="skill-group-card cat--programming reveal-up" data-category="programming">
+                    <h3 class="skill-group-header">
+                        <span class="cat-icon-wrap"><i class="bi bi-code-slash"></i></span>
+                        <span data-i18n="cat_prog_title">Programación &amp; Sistemas Embebidos</span>
+                    </h3>
+                    <div class="skill-bars-list">
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">Lenguaje C</span>
+                                <span class="skill-bar-level" data-i18n="level_advanced">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" style="--fill: 88%"></div></div>
+                            <div class="skill-bar-context">PIC18F · ESP32 · MPLAB XC8</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">C++ / PlatformIO</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" style="--fill: 70%"></div></div>
+                            <div class="skill-bar-context">Arduino · ESP32 · Robot Zumo</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">Python</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" style="--fill: 65%"></div></div>
+                            <div class="skill-bar-context">Scripts · Algoritmos · Automatización</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">Kotlin</span>
+                                <span class="skill-bar-level" data-i18n="level_basic">Básico</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" style="--fill: 40%"></div></div>
+                            <div class="skill-bar-context">Aplicaciones Android</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: CAD & PCB -->
+                <div class="skill-group-card cat--cad reveal-up" data-category="cad" style="animation-delay:0.08s">
+                    <h3 class="skill-group-header">
+                        <span class="cat-icon-wrap cat-icon--cad"><i class="bi bi-motherboard"></i></span>
+                        <span data-i18n="cat_cad_title">CAD, PCB &amp; Diseño 3D</span>
+                    </h3>
+                    <div class="skill-bars-list">
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">KiCad</span>
+                                <span class="skill-bar-level" data-i18n="level_advanced">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--cad" style="--fill: 85%"></div></div>
+                            <div class="skill-bar-context">Esquemáticos · Ruteo PCB · DRC</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">SolidWorks</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--cad" style="--fill: 72%"></div></div>
+                            <div class="skill-bar-context">Modelado 3D · Piezas FDM · Ensamblajes</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">Fusion 360</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--cad" style="--fill: 60%"></div></div>
+                            <div class="skill-bar-context">Diseño Mecánico · Renderizado</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">QElectroTech</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--cad" style="--fill: 68%"></div></div>
+                            <div class="skill-bar-context">Cableado Eléctrico · Esquemas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Automation & Tools -->
+                <div class="skill-group-card cat--tools reveal-up" data-category="tools" style="animation-delay:0.16s">
+                    <h3 class="skill-group-header">
+                        <span class="cat-icon-wrap cat-icon--tools"><i class="bi bi-gear-wide-connected"></i></span>
+                        <span data-i18n="cat_tools_title">Automatización &amp; Herramientas</span>
+                    </h3>
+                    <div class="skill-bars-list">
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">MPLAB XC8</span>
+                                <span class="skill-bar-level" data-i18n="level_advanced">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--tools" style="--fill: 82%"></div></div>
+                            <div class="skill-bar-context">Compilador PIC18F · Depuración</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">WAGO Cockpit / CC100</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--tools" style="--fill: 70%"></div></div>
+                            <div class="skill-bar-context">Autómatas PLC · Estación de Triaje</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">Git &amp; GitHub</span>
+                                <span class="skill-bar-level" data-i18n="level_intermediate">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--tools" style="--fill: 75%"></div></div>
+                            <div class="skill-bar-context">Versionado · Branches · Pull Requests</div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-meta">
+                                <span class="skill-bar-name">VS Code / Code::Blocks</span>
+                                <span class="skill-bar-level" data-i18n="level_advanced">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill cat-fill--tools" style="--fill: 90%"></div></div>
+                            <div class="skill-bar-context">Entornos IDE · Plugins · Debug</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ LANGUAGES ═══════════ -->
+        <section id="languages" class="section">
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="section_extra_tag">Perfil</span>
+                <h2 class="section-title" data-i18n="section_extra_title">Idiomas</h2>
+            </div>
+
+            <div class="languages-centered-container reveal-up">
+                <div class="card-box language-card-box">
+                    <h3 class="box-title">
+                        <i class="bi bi-translate"></i>
+                        <span data-i18n="box_languages">Idiomas</span>
+                    </h3>
+                    <div class="language-list">
+                        <div class="language-item">
+                            <div class="lang-flag-name">
+                                <span class="lang-flag">🇫🇷</span>
+                                <span class="language-name" data-i18n="lang_fr">Francés</span>
+                            </div>
+                            <span class="language-badge" data-i18n="lang_fr_level">C2 • Bilingüe</span>
+                        </div>
+                        <div class="language-item">
+                            <div class="lang-flag-name">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span class="language-name" data-i18n="lang_en">Inglés</span>
+                            </div>
+                            <span class="language-badge" data-i18n="lang_en_level">C1 • Avanzado</span>
+                        </div>
+                        <div class="language-item">
+                            <div class="lang-flag-name">
+                                <span class="lang-flag">🇪🇸</span>
+                                <span class="language-name" data-i18n="lang_es">Español</span>
+                            </div>
+                            <span class="language-badge" data-i18n="lang_es_level">Nativo</span>
+                        </div>
+                        <div class="language-item">
+                            <div class="lang-flag-name">
+                                <span class="lang-flag">🇩🇪</span>
+                                <span class="language-name" data-i18n="lang_de">Alemán</span>
+                            </div>
+                            <span class="language-badge" data-i18n="lang_de_level">A2 • Básico</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <div class="footer-brand">Emmanuel Coignard</div>
+                <p class="footer-sub" data-i18n="footer_text">© <span id="footer-year"></span> Emmanuel Coignard. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:emmanuelcoignardfr@gmail.com" class="footer-link" aria-label="Email">
+                    <i class="bi bi-envelope-fill"></i>
+                </a>
+                <a href="tel:0759387929" class="footer-link" aria-label="Teléfono">
+                    <i class="bi bi-telephone-fill"></i>
+                </a>
+                <a href="#about" class="footer-link footer-back-top" aria-label="Volver arriba">
+                    <i class="bi bi-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
