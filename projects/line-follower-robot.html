@@ -1,324 +1,160 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-lang="es"
+      data-title-es="La Gamelle, robot seguidor de línea — Emmanuel Coignard"
+      data-title-fr="La Gamelle, robot suiveur de ligne — Emmanuel Coignard"
+      data-title-en="La Gamelle, a line-following robot — Emmanuel Coignard">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projet Gamel Trophy: Robot Suiveur | Emmanuel Coignard</title>
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="../styles.css?v=craftsman_v4">
-    <style>
-        .project-detail-hero {
-            padding-top: 8.5rem;
-            padding-bottom: 4rem;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            padding: 0.6rem 1.4rem;
-            border-radius: var(--radius-full);
-            background: var(--tag-bg);
-            border: 1px solid var(--tag-border);
-            transition: all var(--transition-fast);
-        }
-        .back-link:hover {
-            transform: translateX(-4px);
-            background: var(--accent-gradient);
-            color: white;
-        }
-        .project-main-banner {
-            width: 100%;
-            max-height: 480px;
-            object-fit: cover;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            margin: 1.5rem 0 2.5rem 0;
-            box-shadow: var(--shadow-lg);
-        }
-        .presentation-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 2.25rem;
-            margin-bottom: 3rem;
-            line-height: 1.8;
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.75rem;
-            margin: 2rem 0;
-        }
-        .gallery-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            transition: transform var(--transition-fast);
-        }
-        .gallery-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-glow);
-        }
-        .gallery-img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: var(--radius-sm);
-            margin-bottom: 1rem;
-        }
-        .schematic-img {
-            width: 100%;
-            max-height: 380px;
-            object-fit: contain;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-            margin-top: 1rem;
-        }
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .spec-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.75rem;
-        }
-        .spec-box-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-        .code-block-container {
-            background: #0d1117;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-lg);
-            padding: 1.75rem;
-            margin-top: 2rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
-            color: #c9d1d9;
-            overflow-x: auto;
-            max-height: 520px;
-            overflow-y: auto;
-        }
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 1.2rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            position: sticky;
-            top: 0;
-            background: #0d1117;
-            z-index: 10;
-        }
-        .tech-badge-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin: 1rem 0 2rem 0;
-        }
-        .schematics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-        .schematic-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            text-align: center;
-        }
-        @media (max-width: 900px) {
-            .schematics-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Gamelle, robot seguidor de línea — Emmanuel Coignard</title>
+  <meta name="description" content="La Gamelle : robot suiveur de ligne pour le Gamel Trophy. Cartes capteurs et hacheur sous KiCad, asservissement PD en C (MPLAB XC8).">
+  <meta property="og:image" content="../assets/img/gamelle.jpg">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
 </head>
 <body>
-    <div class="bg-glow-1"></div>
-    <div class="bg-glow-2"></div>
 
-    <header>
-        <nav class="navbar">
-            <a href="../index.html" class="brand-logo">EC</a>
-            <div class="nav-controls">
-                <div class="lang-selector">
-                    <button class="lang-btn active" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="fr">FR</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                </div>
-                <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
-                    <i class="bi bi-sun-fill"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
+<header class="site-header wrap">
+  <a class="site-name" href="../" aria-label="Emmanuel Coignard">EC</a>
+  <nav class="site-nav">
+    <a href="../assets/Emmanuel_Coignard_CV.pdf" target="_blank" rel="noopener"><span data-l="es">Descargar CV</span><span data-l="fr">Télécharger CV</span><span data-l="en">Download CV</span></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="es">ES</button>
+      <button type="button" data-set-lang="fr">FR</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </nav>
+</header>
 
-    <main class="container project-detail-hero">
-        <a href="../index.html#projects" class="back-link">
-            <i class="bi bi-arrow-left"></i> <span data-i18n="back_to_projects">Volver a Proyectos</span>
-        </a>
+<main class="wrap">
 
-        <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span>Gamel Trophy 2025/2026 • IUT de Cachan (GEII)</span>
-        </div>
+  <a class="back" href="../#proyectos">← <span data-l="es">Todos los proyectos</span><span data-l="fr">Tous les projets</span><span data-l="en">All projects</span></a>
 
-        <h1 class="hero-title" data-i18n="gamel_title">Projet Gamel Trophy: Robot Suiveur "La Gamelle"</h1>
-        <p class="hero-subtitle" data-i18n="gamel_subtitle">Robot móvil autónomo de alta velocidad con 5 sensores IR, circuito impreso PCB en KiCad y control proporcional-derivativo (PD)</p>
+  <div class="project-head">
+    <h1>
+      <span data-l="es">La Gamelle, robot seguidor de línea</span>
+      <span data-l="fr">La Gamelle, robot suiveur de ligne</span>
+      <span data-l="en">La Gamelle, a line-following robot</span>
+    </h1>
+    <p class="lede" data-l="es">Un robot autónomo construido para el Gamel Trophy del IUT de Cachan. Tiene que seguir la línea lo más rápido posible y tomar los atajos de la pista. Diseñamos sus dos placas en KiCad y lo programamos en C; en la homologación completó el recorrido en unos 19 segundos.</p>
+    <p class="lede" data-l="fr">Un robot autonome construit pour le Gamel Trophy de l'IUT de Cachan. Il doit suivre la ligne le plus vite possible et prendre les raccourcis de la piste. Nous avons conçu ses deux cartes sous KiCad et l'avons programmé en C ; à l'homologation, il a bouclé le parcours en 19 secondes environ.</p>
+    <p class="lede" data-l="en">An autonomous robot built for the Gamel Trophy at IUT de Cachan. It has to follow the line as fast as possible and take the track's shortcuts. We designed its two boards in KiCad and programmed it in C; it completed the qualifying run in about 19 seconds.</p>
 
-        <div class="tech-badge-bar">
-            <span class="tag">Gamel Trophy 2025/2026</span>
-            <span class="tag">Temps Homologation: ~19s</span>
-            <span class="tag">MPLAB XC8 (C)</span>
-            <span class="tag">KiCad PCB</span>
-            <span class="tag">5x CNY70 IR Sensors</span>
-            <span class="tag">MOSFET IRL510 Hacheur</span>
-            <span class="tag">Asservissement PD</span>
-        </div>
+    <dl class="facts">
+      <dt><span data-l="es">Año</span><span data-l="fr">Année</span><span data-l="en">Year</span></dt>
+      <dd>2025–2026</dd>
+      <dt><span data-l="es">Contexto</span><span data-l="fr">Cadre</span><span data-l="en">Context</span></dt>
+      <dd><span data-l="es">Gamel Trophy, BUT GEII, IUT de Cachan</span><span data-l="fr">Gamel Trophy, BUT GEII, IUT de Cachan</span><span data-l="en">Gamel Trophy, BUT GEII, IUT de Cachan</span></dd>
+      <dt><span data-l="es">Herramientas</span><span data-l="fr">Outils</span><span data-l="en">Tools</span></dt>
+      <dd>C, MPLAB XC8, KiCad</dd>
+    </dl>
+  </div>
 
-        <!-- 1. PRESENTACIÓN GENERAL DEL ROBOT -->
-        <section class="section" style="padding-top: 1rem;">
-            <h2 class="section-title" style="text-align: left;" data-i18n="robot_pres_heading">1. Présentation du Robot "La Gamelle"</h2>
-            
-            <img src="../assets/gamel_p1_img2.jpeg" alt="Robot La Gamelle - Gamel Trophy IUT de Cachan" class="project-main-banner">
+  <figure>
+    <img src="../assets/img/gamelle.jpg" width="960" height="749" alt="El robot La Gamelle sobre la pista">
+    <figcaption>
+      <span data-l="es">La Gamelle en la pista del IUT.</span>
+      <span data-l="fr">La Gamelle sur la piste de l'IUT.</span>
+      <span data-l="en">La Gamelle on the IUT track.</span>
+    </figcaption>
+  </figure>
 
-            <div class="presentation-box">
-                <h3 class="box-title" style="margin-top: 0; font-size: 1.4rem;">
-                    <i class="bi bi-robot"></i> <span data-i18n="robot_about_title">Qu'est-ce que "La Gamelle" ?</span>
-                </h3>
-                <p class="section-desc" style="text-align: left; color: var(--text-primary); margin-bottom: 1.25rem;" data-i18n="robot_about_p1">
-                    "La Gamelle" est le surnom donné à l'IUT de Cachan au robot suiveur de ligne autonome conçu spécialement pour participer aux épreuves emblématiques du Gamel Trophy.
-                </p>
-                <p class="section-desc" style="text-align: left; color: var(--text-secondary);" data-i18n="robot_about_p2">
-                    Le robot intègre une structure matérielle complète comprenant un châssis mobile motorisé à courant continu, un écran LCD, une carte capteurs à 5 canaux infrarouges, un bouton FDC, un jack de sécurité et une carte hacheur à MOSFETs IRL510.
-                </p>
-            </div>
+  <div class="prose">
+    <h2><span data-l="es">En la pista</span><span data-l="fr">Sur la piste</span><span data-l="en">On the track</span></h2>
+  </div>
 
-            <!-- VIDEO DEMO BOX -->
-            <div class="presentation-box" style="padding: 1.75rem; text-align: center;">
-                <h3 class="box-title" style="margin-top: 0; font-size: 1.3rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.65rem;">
-                    <i class="bi bi-play-circle-fill" style="color: var(--accent-primary);"></i>
-                    <span data-i18n="video_demo_title">Démonstration en Vidéo — Homologation sur Piste (~19s)</span>
-                </h3>
-                <video controls preload="metadata" style="width: 100%; max-height: 520px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: #000; box-shadow: var(--shadow-lg);">
-                    <source src="../assets/robot_demo_video.mov" type="video/mp4">
-                    <source src="../assets/robot_demo_video.mov" type="video/quicktime">
-                    Tu navegador no soporta la reproducción de video HTML5.
-                </video>
-            </div>
-        </section>
+  <figure>
+    <video controls muted preload="none" playsinline poster="../assets/video/gamelle-demo-poster.jpg" width="1280" height="720">
+      <source src="../assets/video/gamelle-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span data-l="es">Vuelta de homologación.</span>
+      <span data-l="fr">Tour d'homologation.</span>
+      <span data-l="en">Qualifying run.</span>
+    </figcaption>
+  </figure>
 
-        <!-- 2. ARCHITECTURE MATÉRIELLE & SCHÉMAS KICAD -->
-        <section class="section" style="padding-top: 0;">
-            <h2 class="section-title" style="text-align: left;" data-i18n="hardware_arch_heading">2. Architecture Électronique & Schémas KiCad</h2>
-            
-            <div class="presentation-box" style="margin-bottom: 2rem;">
-                <h3 class="box-title" style="margin-top: 0;">
-                    <i class="bi bi-diagram-3-fill"></i> <span data-i18n="synoptique_heading">Schéma Synoptique du Système</span>
-                </h3>
-                <p class="section-desc" style="text-align: left; font-size: 1.05rem; margin-bottom: 1.5rem;" data-i18n="synoptique_desc">
-                    L'architecture globale relie une batterie 12V au plomb, alimentant directement la carte hacheur et abaissée à 5V via des régulateurs 7805 pour le microcontrôleur et les capteurs.
-                </p>
-                <img src="../assets/gamel_p8_img1.png" alt="Schéma Synoptique La Gamelle" class="schematic-img" style="background: #ffffff; padding: 1rem; border-radius: var(--radius-md);">
-            </div>
+  <div class="prose">
+    <h2><span data-l="es">Arquitectura</span><span data-l="fr">Architecture</span><span data-l="en">Architecture</span></h2>
+    <p data-l="es">Una batería de plomo de 12 V alimenta directamente la placa de potencia de los motores. Reguladores 7805 bajan la tensión a 5 V para el microcontrolador y los sensores. El robot lleva además una pantalla LCD, un botón de fin de carrera y un jack de seguridad.</p>
+    <p data-l="fr">Une batterie au plomb 12 V alimente directement la carte hacheur des moteurs. Des régulateurs 7805 abaissent la tension à 5 V pour le microcontrôleur et les capteurs. Le robot embarque aussi un écran LCD, un bouton de fin de course et un jack de sécurité.</p>
+    <p data-l="en">A 12 V lead-acid battery powers the motor driver board directly. 7805 regulators bring it down to 5 V for the microcontroller and the sensors. The robot also has an LCD screen, a limit switch and a safety jack.</p>
+  </div>
 
-            <div class="schematics-grid">
-                <div class="schematic-card">
-                    <h3 class="box-title" style="font-size: 1.2rem;">
-                        <i class="bi bi-motherboard"></i> <span data-i18n="line_kicad1_title">Carte Capteur (KiCad)</span>
-                    </h3>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="line_kicad1_desc">
-                        Conception du schéma sur KiCad intégrant 5 capteurs infrarouges CNY70, des résistances de pull-up et un régulateur de tension 7805.
-                    </p>
-                    <img src="../assets/gamel_p11_img1.png" alt="Schéma Carte Capteur KiCad" class="schematic-img">
-                </div>
+  <figure class="drawing">
+    <img src="../assets/img/gamelle-synoptic.png" width="1378" height="694" alt="Diagrama de bloques del robot: carta de sensores, carta microcontrolador y carta de potencia" loading="lazy">
+    <figcaption>
+      <span data-l="es">Diagrama general: placa de sensores, microcontrolador y placa de potencia.</span>
+      <span data-l="fr">Synoptique : carte capteurs, microcontrôleur et carte hacheur.</span>
+      <span data-l="en">Overview: sensor board, microcontroller and motor driver board.</span>
+    </figcaption>
+  </figure>
 
-                <div class="schematic-card">
-                    <h3 class="box-title" style="font-size: 1.2rem;">
-                        <i class="bi bi-cpu-fill"></i> <span data-i18n="line_kicad2_title">Carte Hacheur (KiCad)</span>
-                    </h3>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="line_kicad2_desc">
-                        Circuit de puissance basé sur des MOSFETs IRL510 permettant de contrôler la vitesse des moteurs 12V via les signaux PWM du microcontrôleur.
-                    </p>
-                    <img src="../assets/gamel_p13_img1.png" alt="Schéma Carte Hacheur KiCad" class="schematic-img">
-                </div>
-            </div>
-        </section>
+  <div class="prose">
+    <h2><span data-l="es">Placa de sensores</span><span data-l="fr">Carte capteurs</span><span data-l="en">Sensor board</span></h2>
+    <p data-l="es">Cinco sensores infrarrojos CNY70 colocados a menos de 10 mm del suelo. Los tres centrales sirven para seguir la línea; los dos exteriores detectan las bifurcaciones a 90° que llevan a los atajos.</p>
+    <p data-l="fr">Cinq capteurs infrarouges CNY70 placés à moins de 10 mm du sol. Les trois capteurs centraux servent au suivi de ligne ; les deux extérieurs détectent les embranchements à 90° qui mènent aux raccourcis.</p>
+    <p data-l="en">Five CNY70 infrared sensors mounted less than 10 mm above the floor. The three in the middle handle line following; the two outer ones detect the 90° branches that lead to shortcuts.</p>
+  </div>
 
-        <!-- 3. SPÉCIFICATIONS TECHNIQUES & CODE EN BAS -->
-        <section class="section" style="padding-top: 0;">
-            <h2 class="section-title" style="text-align: left;" data-i18n="bottom_specs_heading">3. Spécifications Techniques & Code C Embarqué</h2>
-            
-            <div class="specs-grid">
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-eye-fill"></i> <span data-i18n="line_spec1_title">Capteurs Optiques CNY70</span>
-                    </div>
-                    <p data-i18n="line_spec1_desc">Disposés sous le châssis à moins de 10 mm du sol. 3 capteurs centraux pour le suivi de ligne continu et 2 capteurs extérieurs pour la détection des raccourcis à 90°.</p>
-                </div>
+  <figure class="drawing">
+    <img src="../assets/img/gamelle-sensors-schematic.png" width="1254" height="648" alt="Esquema KiCad de la placa de sensores con cinco CNY70" loading="lazy">
+    <figcaption>
+      <span data-l="es">Esquema de la placa de sensores en KiCad.</span>
+      <span data-l="fr">Schéma de la carte capteurs sous KiCad.</span>
+      <span data-l="en">Sensor board schematic in KiCad.</span>
+    </figcaption>
+  </figure>
 
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-lightning-charge-fill"></i> <span data-i18n="line_spec2_title">Commande Moteurs Hacheur</span>
-                    </div>
-                    <p data-i18n="line_spec2_desc">Contrôle individuel des deux moteurs 12V à courant continu par modulation de largeur d'impulsion (PWM/MLI) générée par le compilateur XC8 sur MPLAB.</p>
-                </div>
+  <div class="prose">
+    <h2><span data-l="es">Placa de potencia</span><span data-l="fr">Carte hacheur</span><span data-l="en">Motor driver board</span></h2>
+    <p data-l="es">Cada motor de 12 V se controla con un MOSFET IRL510 conmutado por la señal PWM del microcontrolador, lo que permite ajustar la velocidad de cada rueda por separado.</p>
+    <p data-l="fr">Chaque moteur 12 V est commandé par un MOSFET IRL510 piloté par le signal PWM du microcontrôleur, ce qui permet de régler la vitesse de chaque roue séparément.</p>
+    <p data-l="en">Each 12 V motor is switched by an IRL510 MOSFET driven by the microcontroller's PWM output, so the speed of each wheel can be set independently.</p>
+  </div>
 
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-calculator-fill"></i> <span data-i18n="line_spec3_title">Asservissement PD & Normalisation</span>
-                    </div>
-                    <p data-i18n="line_spec3_desc">Calcul d'erreur, normalisation dynamique (0-100), filtrage numérique par variance et correction Proportionnelle-Dérivée.</p>
-                    <p style="font-family: 'Fira Code', monospace; font-size: 0.88rem; color: var(--accent-primary); margin-top: 0.5rem; background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: var(--radius-sm);">
-                        Correction = C0 * erreur + Kd * (erreur - erreur_pre)
-                    </p>
-                </div>
+  <figure class="drawing">
+    <img src="../assets/img/gamelle-driver-schematic.png" width="1269" height="524" alt="Esquema KiCad de la placa de potencia con MOSFET IRL510" loading="lazy">
+    <figcaption>
+      <span data-l="es">Esquema de la placa de potencia en KiCad.</span>
+      <span data-l="fr">Schéma de la carte hacheur sous KiCad.</span>
+      <span data-l="en">Motor driver schematic in KiCad.</span>
+    </figcaption>
+  </figure>
 
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-signpost-split-fill"></i> <span data-i18n="line_spec4_title">Algorithme de Raccourcis</span>
-                    </div>
-                    <p data-i18n="line_spec4_desc">Détection sélective des raccourcis à gauche par le capteur LG avec temporisation de 0.25s anti-croisement et coupure du moteur intérieur pour virage à 90°.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+  <div class="prose">
+    <h2><span data-l="es">Programa y control</span><span data-l="fr">Programme et asservissement</span><span data-l="en">Software and control</span></h2>
+    <p data-l="es">El programa está escrito en C con MPLAB XC8 y organizado como una máquina de estados. Las lecturas de los sensores se normalizan entre 0 y 100 y se filtran antes de calcular el error de posición respecto a la línea. A partir de ese error, un control proporcional-derivativo corrige la velocidad de cada motor:</p>
+    <p data-l="fr">Le programme est écrit en C avec MPLAB XC8 et organisé en machine à états. Les mesures des capteurs sont normalisées entre 0 et 100 et filtrées avant de calculer l'erreur de position par rapport à la ligne. À partir de cette erreur, un correcteur proportionnel-dérivé ajuste la vitesse de chaque moteur :</p>
+    <p data-l="en">The program is written in C with MPLAB XC8 and structured as a state machine. Sensor readings are normalised to 0–100 and filtered before computing the position error relative to the line. From that error, a proportional-derivative controller adjusts each motor's speed:</p>
+    <pre><code>correction = C0 * erreur + Kd * (erreur - erreur_pre)</code></pre>
+    <p data-l="es">Para los atajos, el sensor exterior izquierdo detecta la bifurcación. Una temporización de 0,25 s evita confundirla con un cruce, y para girar a 90° se corta el motor del lado interior.</p>
+    <p data-l="fr">Pour les raccourcis, le capteur extérieur gauche détecte l'embranchement. Une temporisation de 0,25 s évite de le confondre avec un croisement, et le moteur intérieur est coupé pour tourner à 90°.</p>
+    <p data-l="en">For shortcuts, the outer left sensor detects the branch. A 0.25 s delay keeps it from being mistaken for a crossing, and the inner motor is cut to make the 90° turn.</p>
+  </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-brand">Emmanuel Coignard</div>
-            <p data-i18n="footer_text">© 2026 Emmanuel Coignard. Tous droits réservés.</p>
-        </div>
-    </footer>
+  <nav class="next">
+    <a href="triage-station.html">
+      <span data-l="es">Siguiente: Estación de clasificación de pelotas →</span>
+      <span data-l="fr">Suivant : Station de tri de balles →</span>
+      <span data-l="en">Next: Ball sorting station →</span>
+    </a>
+  </nav>
 
-    <script src="../app.js"></script>
+</main>
+
+<footer class="site-footer wrap">
+  <ul>
+    <li><a href="mailto:emmanuelcoignardfr@gmail.com">emmanuelcoignardfr@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/emmanuel-coignard-9929b7442/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="../assets/Emmanuel_Coignard_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+  </ul>
+</footer>
+
 </body>
 </html>

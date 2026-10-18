@@ -1,464 +1,201 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-lang="es"
+      data-title-es="Estación de clasificación de pelotas — Emmanuel Coignard"
+      data-title-fr="Station de tri de balles — Emmanuel Coignard"
+      data-title-en="Ball sorting station — Emmanuel Coignard">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Station de Triage & Bras Robotisé | Emmanuel Coignard</title>
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="../styles.css?v=craftsman_v4">
-    <style>
-        .project-detail-hero {
-            padding-top: 8.5rem;
-            padding-bottom: 4rem;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            padding: 0.6rem 1.4rem;
-            border-radius: var(--radius-full);
-            background: var(--tag-bg);
-            border: 1px solid var(--tag-border);
-            transition: all var(--transition-fast);
-        }
-        .back-link:hover {
-            transform: translateX(-4px);
-            background: var(--accent-gradient);
-            color: white;
-        }
-        .project-main-banner {
-            width: 100%;
-            max-height: 480px;
-            object-fit: cover;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            margin: 1.5rem 0 2.5rem 0;
-            box-shadow: var(--shadow-lg);
-        }
-        .presentation-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 2.25rem;
-            margin-bottom: 3rem;
-            line-height: 1.8;
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.75rem;
-            margin: 2rem 0;
-        }
-        .gallery-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            transition: transform var(--transition-fast);
-        }
-        .gallery-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-glow);
-        }
-        .gallery-img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: var(--radius-sm);
-            margin-bottom: 1rem;
-        }
-        .schematic-img {
-            width: 100%;
-            max-height: 380px;
-            object-fit: contain;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-            margin-top: 1rem;
-        }
-        .schematic-img-small {
-            width: 100%;
-            max-width: 420px;
-            height: 240px;
-            object-fit: contain;
-            margin: 1rem auto 0 auto;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-            background: #ffffff;
-            padding: 0.5rem;
-        }
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .spec-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.75rem;
-        }
-        .spec-box-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-        .code-block-container {
-            background: #0d1117;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-lg);
-            padding: 1.75rem;
-            margin-top: 2rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
-            color: #c9d1d9;
-            overflow-x: auto;
-            max-height: 520px;
-            overflow-y: auto;
-        }
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 1.2rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            position: sticky;
-            top: 0;
-            background: #0d1117;
-            z-index: 10;
-        }
-        .tech-badge-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin: 1rem 0 2rem 0;
-        }
-        .schematics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-        .schematic-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            text-align: center;
-        }
-        @media (max-width: 900px) {
-            .schematics-grid {
-                grid-template-columns: 1fr;
-            }
-            .zumo-article-card {
-                grid-template-columns: 1fr !important;
-            }
-        }
-        .zumo-article-card {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 2.5rem;
-            align-items: center;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
-            border-radius: var(--radius-lg);
-            padding: 2.25rem;
-            margin: 2.5rem 0;
-            box-shadow: 0 16px 40px rgba(99, 102, 241, 0.12);
-        }
-        .zumo-article-media-wrap {
-            position: relative;
-            overflow: hidden;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-        .zumo-article-img {
-            width: 100%;
-            height: 340px;
-            object-fit: cover;
-            display: block;
-            transition: transform var(--transition-fast);
-        }
-        .zumo-article-img:hover {
-            transform: scale(1.02);
-        }
-        .zumo-pcb-strip {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-top: 1rem;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 0.75rem 1rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-        }
-        .zumo-pcb-thumb {
-            width: 75px;
-            height: 55px;
-            object-fit: contain;
-            background: #ffffff;
-            padding: 4px;
-            border-radius: var(--radius-sm);
-            flex-shrink: 0;
-            border: 1px solid var(--border-color);
-        }
-        .zumo-showcase-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            margin: 2.5rem 0;
-            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.12);
-        }
-        .zumo-showcase-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.75rem;
-            align-items: center;
-            margin-top: 1.25rem;
-        }
-        .zumo-showcase-item {
-            text-align: center;
-        }
-        .zumo-showcase-img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            transition: transform var(--transition-fast), border-color var(--transition-fast);
-        }
-        .zumo-showcase-img:hover {
-            transform: scale(1.02);
-            border-color: var(--accent-primary);
-        }
-        .zumo-showcase-label {
-            display: block;
-            margin-top: 0.75rem;
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-        }
-        @media (max-width: 768px) {
-            .zumo-showcase-grid {
-                grid-template-columns: 1fr;
-            }
-            .zumo-showcase-img {
-                height: 260px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estación de clasificación de pelotas — Emmanuel Coignard</title>
+  <meta name="description" content="Station de tri automatique de balles : robot Zumo (ESP32), capteur de couleur I2C, bras robotisé Dynamixel et automate WAGO CC100.">
+  <meta property="og:image" content="../assets/img/triage-overview.jpg">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
 </head>
 <body>
-    <div class="bg-glow-1"></div>
-    <div class="bg-glow-2"></div>
 
-    <header>
-        <nav class="navbar">
-            <a href="../index.html" class="brand-logo">EC</a>
-            <div class="nav-controls">
-                <div class="lang-selector">
-                    <button class="lang-btn active" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="fr">FR</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                </div>
-                <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
-                    <i class="bi bi-sun-fill"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
+<header class="site-header wrap">
+  <a class="site-name" href="../" aria-label="Emmanuel Coignard">EC</a>
+  <nav class="site-nav">
+    <a href="../assets/Emmanuel_Coignard_CV.pdf" target="_blank" rel="noopener"><span data-l="es">Descargar CV</span><span data-l="fr">Télécharger CV</span><span data-l="en">Download CV</span></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="es">ES</button>
+      <button type="button" data-set-lang="fr">FR</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </nav>
+</header>
 
-    <main class="container project-detail-hero">
-        <a href="../index.html#projects" class="back-link">
-            <i class="bi bi-arrow-left"></i> <span data-i18n="back_to_projects">Volver a Proyectos</span>
-        </a>
+<main class="wrap">
 
-        <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span>Projet E&R 2025/2026 • IUT de Cachan (GEII)</span>
-        </div>
+  <a class="back" href="../#proyectos">← <span data-l="es">Todos los proyectos</span><span data-l="fr">Tous les projets</span><span data-l="en">All projects</span></a>
 
-        <h1 class="hero-title" data-i18n="triage_title">Conception d'une Station de Triage & Bras Robotisé</h1>
-        <p class="hero-subtitle" data-i18n="triage_subtitle">Système automatisé complet de tri de balles associant un Robot mobile Zumo (ESP32) et un Bras Robotisé (WAGO CC100 / Servos Dynamixel RS485)</p>
+  <div class="project-head">
+    <h1>
+      <span data-l="es">Estación de clasificación de pelotas</span>
+      <span data-l="fr">Station de tri de balles</span>
+      <span data-l="en">Ball sorting station</span>
+    </h1>
+    <p class="lede" data-l="es">Una celda de clasificación automática para pelotas de ping-pong rojas, verdes y azules. Un robot móvil lleva cada pelota hasta la estación, un sensor identifica su color y un brazo robótico, controlado por un autómata industrial, la coloca donde corresponde.</p>
+    <p class="lede" data-l="fr">Une cellule de tri automatique pour balles de ping-pong rouges, vertes et bleues. Un robot mobile amène chaque balle jusqu'à la station, un capteur identifie sa couleur et un bras robotisé piloté par un automate industriel la range au bon endroit.</p>
+    <p class="lede" data-l="en">An automated sorting cell for red, green and blue ping-pong balls. A mobile robot brings each ball to the station, a sensor identifies its colour, and a robotic arm driven by an industrial PLC puts it where it belongs.</p>
 
-        <div class="tech-badge-bar">
-            <span class="tag">Projet E&R 2025/2026</span>
-            <span class="tag">ESP32 (PlatformIO)</span>
-            <span class="tag">WAGO CC100 PLC</span>
-            <span class="tag">Bras Robotisé 3 Servos</span>
-            <span class="tag">Pont RS485-TTL Dynamixel</span>
-            <span class="tag">Capteur de Couleur U009 (I2C)</span>
-            <span class="tag">KiCad PCBs</span>
-            <span class="tag">Impression 3D SolidWorks</span>
-        </div>
+    <dl class="facts">
+      <dt><span data-l="es">Año</span><span data-l="fr">Année</span><span data-l="en">Year</span></dt>
+      <dd>2025–2026</dd>
+      <dt><span data-l="es">Contexto</span><span data-l="fr">Cadre</span><span data-l="en">Context</span></dt>
+      <dd><span data-l="es">Proyecto E&amp;R en equipo, BUT GEII, IUT de Cachan</span><span data-l="fr">Projet E&amp;R en équipe, BUT GEII, IUT de Cachan</span><span data-l="en">E&amp;R team project, BUT GEII, IUT de Cachan</span></dd>
+      <dt><span data-l="es">Herramientas</span><span data-l="fr">Outils</span><span data-l="en">Tools</span></dt>
+      <dd>ESP32, PlatformIO, WAGO CC100, Dynamixel, KiCad, SolidWorks, QElectroTech</dd>
+    </dl>
+  </div>
 
-        <!-- 1. PRESENTACIÓN GENERAL DEL SISTEMA -->
-        <section class="section" style="padding-top: 1rem;">
-            <h2 class="section-title" style="text-align: left;" data-i18n="triage_pres_heading">1. Présentation du Système de Triage Automatisé</h2>
-            
-            <img src="../assets/triage_p1_img2.jpeg" alt="Station de Triage Globale - IUT de Cachan" class="project-main-banner">
+  <figure>
+    <img src="../assets/img/triage-overview.jpg" width="1600" height="1200" alt="Pista con línea negra, robot Zumo con una pelota roja, brazo robótico y entrada de pelotas azul">
+    <figcaption>
+      <span data-l="es">La estación completa: la pista, el robot Zumo con una pelota, el brazo y la entrada de pelotas.</span>
+      <span data-l="fr">La station complète : la piste, le robot Zumo avec une balle, le bras et l'entrée des balles.</span>
+      <span data-l="en">The full station: the track, the Zumo robot carrying a ball, the arm and the ball inlet.</span>
+    </figcaption>
+  </figure>
 
-            <div class="presentation-box">
-                <h3 class="box-title" style="margin-top: 0; font-size: 1.4rem;">
-                    <i class="bi bi-gear-wide-connected"></i> <span data-i18n="triage_about_title">Présentation du Projet E&R</span>
-                </h3>
-                <p class="section-desc" style="text-align: left; color: var(--text-primary); margin-bottom: 1.25rem;" data-i18n="triage_about_p1">
-                    Ce projet d'Ingénierie & Recherche (E&R) réalisé à l'IUT de Cachan (2025/2026) par l'équipe d'Emmanuel Coignard vise à concevoir une cellule de tri industrielle totalement autonome pour balles de ping-pong (rouges, vertes, bleues).
-                </p>
-                <p class="section-desc" style="text-align: left; color: var(--text-secondary);" data-i18n="triage_about_p2">
-                    L'architecture combine le contrôle embarqué temps réel sur microcontrôleur ESP32 pour le robot mobile et un automate industriel WAGO CC100 relié à un capteur de couleur I2C U009 et des servomoteurs Dynamixel.
-                </p>
-            </div>
+  <div class="prose">
+    <h2><span data-l="es">Cómo funciona</span><span data-l="fr">Fonctionnement</span><span data-l="en">How it works</span></h2>
+    <p data-l="es">El sistema se divide en tres partes: el robot Zumo, la detección de color y el brazo con su armario de control. El robot recibe una pelota en un embudo y sigue una línea negra hasta la estación. Ahí se lee el color de la pelota, el autómata recibe el resultado y mueve el brazo para clasificarla.</p>
+    <p data-l="fr">Le système se divise en trois parties : le robot Zumo, la détection de couleur et le bras avec son armoire de commande. Le robot reçoit une balle dans un entonnoir et suit une ligne noire jusqu'à la station. La couleur de la balle y est lue, l'automate reçoit le résultat et déplace le bras pour la trier.</p>
+    <p data-l="en">The system has three parts: the Zumo robot, colour detection, and the arm with its control cabinet. The robot catches a ball in a funnel and follows a black line to the station. There the ball's colour is read, the PLC gets the result and moves the arm to sort it.</p>
 
-            <!-- ARTICLE SPOTLIGHT: ZUMO ROBOT & PCB SIDE-BY-SIDE -->
-            <div class="zumo-article-card">
-                <!-- Left Column: Photos -->
-                <div class="zumo-article-media">
-                    <div class="zumo-article-media-wrap">
-                        <img src="../assets/zumo_robot_real.jpg" alt="Robot Zumo Real con Embudo 3D" class="zumo-article-img">
-                        <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 0.6rem 1rem; background: rgba(11,15,23,0.85); backdrop-filter: blur(8px); font-size: 0.82rem; font-family: var(--font-mono); color: var(--accent-primary); font-weight: 700;">
-                            <i class="bi bi-camera-fill"></i> <span data-i18n="zumo_photo_label">Robot Zumo Real con Embudo 3D</span>
-                        </div>
-                    </div>
+    <h2><span data-l="es">El robot Zumo</span><span data-l="fr">Le robot Zumo</span><span data-l="en">The Zumo robot</span></h2>
+    <p data-l="es">La base es un chasis de orugas Zumo proporcionado por el IUT, con dos motores de corriente continua controlados por un puente H. Encima va una placa diseñada en KiCad alrededor de un ESP32, con un regulador 7805, botones, un potenciómetro y conectores Omnimate.</p>
+    <p data-l="fr">La base est un châssis à chenilles Zumo fourni par l'IUT, avec deux moteurs à courant continu commandés par un pont en H. Dessus se trouve une carte conçue sous KiCad autour d'un ESP32, avec un régulateur 7805, des boutons, un potentiomètre et des connecteurs Omnimate.</p>
+    <p data-l="en">The base is a Zumo tracked chassis supplied by the IUT, with two DC motors driven by an H-bridge. On top sits a board designed in KiCad around an ESP32, with a 7805 regulator, push buttons, a potentiometer and Omnimate connectors.</p>
+    <p data-l="es">El programa, en C++ con PlatformIO, sigue la línea con cuatro sensores infrarrojos CNY70 y regula la velocidad de los motores por PWM. El embudo que recibe la pelota lo diseñamos en SolidWorks y lo imprimimos en 3D; lleva un sensor óptico que detecta si hay una pelota dentro.</p>
+    <p data-l="fr">Le programme, en C++ sous PlatformIO, suit la ligne avec quatre capteurs infrarouges CNY70 et règle la vitesse des moteurs en PWM. L'entonnoir qui reçoit la balle a été conçu sous SolidWorks et imprimé en 3D ; un capteur optique détecte la présence d'une balle.</p>
+    <p data-l="en">The program, written in C++ with PlatformIO, follows the line using four CNY70 infrared sensors and controls motor speed with PWM. The funnel that catches the ball was designed in SolidWorks and 3D printed; an optical sensor detects whether a ball is inside.</p>
+  </div>
 
-                    <div class="zumo-pcb-strip">
-                        <img src="../assets/main_pcb_real.jpg" alt="PCB KiCad ESP32 Real" class="zumo-pcb-thumb" style="object-fit: cover;">
-                        <div style="font-size: 0.85rem;">
-                            <strong style="color: var(--text-primary); display: block;" data-i18n="pcb_photo_label">Tarjeta PCB ESP32 (KiCad)</strong>
-                            <span style="color: var(--text-muted); font-size: 0.78rem;" data-i18n="pcb_sub_desc">Diseñada y ruteada a medida para el chasis Zumo</span>
-                        </div>
-                    </div>
-                </div>
+  <div class="figure-row">
+    <figure>
+      <img src="../assets/img/triage-zumo.jpg" width="1024" height="768" alt="Robot Zumo con su placa y el embudo impreso en 3D" loading="lazy">
+      <figcaption>
+        <span data-l="es">El Zumo con su placa y el embudo impreso en 3D.</span>
+        <span data-l="fr">Le Zumo avec sa carte et l'entonnoir imprimé en 3D.</span>
+        <span data-l="en">The Zumo with its board and the 3D-printed funnel.</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/triage-zumo-pcb.jpg" width="1200" height="1164" alt="Placa principal del Zumo con ESP32" loading="lazy">
+      <figcaption>
+        <span data-l="es">La placa principal con el ESP32, ya montada.</span>
+        <span data-l="fr">La carte principale avec l'ESP32, une fois montée.</span>
+        <span data-l="en">The main board with the ESP32, assembled.</span>
+      </figcaption>
+    </figure>
+  </div>
 
-                <!-- Right Column: Article Text -->
-                <div class="zumo-article-content">
-                    <span class="tag" style="margin-bottom: 0.8rem; display: inline-block;">Hardware &amp; Embebidos</span>
-                    <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.8rem; line-height: 1.3;" data-i18n="triage_gal1_title">
-                        Robot Mobile Zumo &amp; Tarjeta PCB KiCad
-                    </h3>
-                    <p style="font-size: 0.95rem; color: var(--text-primary); line-height: 1.7; margin-bottom: 1rem;" data-i18n="triage_gal1_desc">
-                        Robot à chenilles fourni par l'IUT, équipé de 2 moteurs CC à pont en H, d'un support de balle imprimé en 3D sous SolidWorks et de capteurs CNY70.
-                    </p>
-                    <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;" data-i18n="zumo_showcase_p1">
-                        El robot a orugas Zumo lleva a bordo una tarjeta PCB personalizada diseñada en KiCad con microcontrolador ESP32, encargada del seguimiento de línea óptico (CNY70), control de motores CC por PWM y transporte de pelotas con embudo impreso en 3D.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                        <span class="tag">ESP32 (PlatformIO)</span>
-                        <span class="tag">SolidWorks 3D</span>
-                        <span class="tag">KiCad PCB</span>
-                        <span class="tag">CNY70 IR</span>
-                    </div>
-                </div>
-            </div>
+  <figure class="drawing narrow">
+    <img src="../assets/img/triage-zumo-diagram.jpg" width="696" height="390" alt="Diagrama de bloques del robot Zumo: sensores, ESP32, puente H y motores" loading="lazy">
+    <figcaption>
+      <span data-l="es">Diagrama de bloques del robot: sensores, tratamiento en el ESP32 y movimiento.</span>
+      <span data-l="fr">Schéma fonctionnel du robot : capteurs, traitement par l'ESP32 et mouvement.</span>
+      <span data-l="en">Block diagram of the robot: sensors, processing on the ESP32, and motion.</span>
+    </figcaption>
+  </figure>
 
-            <!-- Galerie d'Images des Autres Sous-Systèmes Réels -->
-            <div class="gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
-                <div class="gallery-card">
-                    <img src="../assets/triage_p13_img2.jpeg" alt="Bras Robotisé et Station de Tri" class="gallery-img" style="height: 240px;">
-                    <h4 style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 0.4rem;" data-i18n="triage_gal2_title">Bras Robotisé 3 Axes + Pince</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);" data-i18n="triage_gal2_desc">Bras articulé mû par 3 servomoteurs Dynamixel et une pince de préhension (Gripper), assurant le rangement dans le réservoir de stockage.</p>
-                </div>
+  <div class="side-by-side">
+    <div class="prose">
+      <h2><span data-l="es">Detección de color</span><span data-l="fr">Détection de couleur</span><span data-l="en">Colour detection</span></h2>
+      <p data-l="es">El color lo mide un sensor U009 conectado por I2C a un segundo ESP32, montado en otra placa hecha en KiCad. Este ESP32 traduce la lectura a dos salidas lógicas que van directamente a las entradas del autómata WAGO:</p>
+      <p data-l="fr">La couleur est mesurée par un capteur U009 relié en I2C à un second ESP32, monté sur une autre carte réalisée sous KiCad. Cet ESP32 traduit la mesure en deux sorties logiques câblées directement sur les entrées de l'automate WAGO :</p>
+      <p data-l="en">Colour is measured by a U009 sensor connected over I2C to a second ESP32, mounted on another KiCad board. This ESP32 turns the reading into two logic outputs wired straight into the WAGO PLC's inputs:</p>
+      <table>
+        <thead>
+          <tr>
+            <th><span data-l="es">Pelota</span><span data-l="fr">Balle</span><span data-l="en">Ball</span></th>
+            <th><span data-l="es">Código</span><span data-l="fr">Code</span><span data-l="en">Code</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span data-l="es">Ninguna</span><span data-l="fr">Aucune</span><span data-l="en">None</span></td><td><code>00</code></td></tr>
+          <tr><td><span data-l="es">Verde</span><span data-l="fr">Verte</span><span data-l="en">Green</span></td><td><code>10</code></td></tr>
+          <tr><td><span data-l="es">Azul</span><span data-l="fr">Bleue</span><span data-l="en">Blue</span></td><td><code>01</code></td></tr>
+          <tr><td><span data-l="es">Roja</span><span data-l="fr">Rouge</span><span data-l="en">Red</span></td><td><code>11</code></td></tr>
+        </tbody>
+      </table>
+      <p data-l="es">Así el autómata no necesita hablar I2C: solo lee dos entradas digitales.</p>
+      <p data-l="fr">L'automate n'a donc pas besoin de gérer l'I2C : il lit simplement deux entrées TOR.</p>
+      <p data-l="en">That way the PLC doesn't need to speak I2C at all: it just reads two digital inputs.</p>
+    </div>
+    <figure>
+      <img src="../assets/img/triage-color-pcb.jpg" width="1000" height="1333" alt="Placa del sensor de color con ESP32" loading="lazy">
+      <figcaption>
+        <span data-l="es">La placa de interfaz del sensor de color.</span>
+        <span data-l="fr">La carte d'interface du capteur de couleur.</span>
+        <span data-l="en">The colour sensor interface board.</span>
+      </figcaption>
+    </figure>
+  </div>
 
-                <div class="gallery-card">
-                    <img src="../assets/triage_p24_img1.jpeg" alt="Armoire WAGO CC100" class="gallery-img" style="height: 240px;">
-                    <h4 style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 0.4rem;" data-i18n="triage_gal3_title">Armoire de Commande &amp; Câblage</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);" data-i18n="triage_gal3_desc">Intégration du coffret électrique avec automate WAGO CC100, disjoncteur Schneider, convertisseurs 230V/24V/12V/5V Mean Well et pupitre IHM.</p>
-                </div>
-            </div>
-        </section>
+  <div class="prose">
+    <h2><span data-l="es">Brazo y armario de control</span><span data-l="fr">Bras et armoire de commande</span><span data-l="en">Arm and control cabinet</span></h2>
+    <p data-l="es">El brazo usa tres servomotores Dynamixel: uno gira la base, otro levanta el brazo y el tercero abre y cierra la pinza. Se comunican por bus serie a través de un adaptador RS485–TTL.</p>
+    <p data-l="fr">Le bras utilise trois servomoteurs Dynamixel : un pour la rotation de la base, un pour l'élévation et un pour l'ouverture et la fermeture de la pince. Ils communiquent par liaison série via un adaptateur RS485–TTL.</p>
+    <p data-l="en">The arm uses three Dynamixel servos: one rotates the base, one lifts the arm and the third opens and closes the gripper. They talk over a serial bus through an RS485–TTL adapter.</p>
+    <p data-l="es">El autómata WAGO CC100 coordina toda la estación. El armario lleva un disyuntor Schneider, fuentes Mean Well de 24 V, 12 V y 5 V, y un panel de mando. Los esquemas de cableado los hicimos en QElectroTech.</p>
+    <p data-l="fr">L'automate WAGO CC100 coordonne toute la station. L'armoire contient un disjoncteur Schneider, des alimentations Mean Well 24 V, 12 V et 5 V, et un pupitre de commande. Les schémas de câblage ont été réalisés sous QElectroTech.</p>
+    <p data-l="en">The WAGO CC100 PLC coordinates the whole station. The cabinet holds a Schneider circuit breaker, Mean Well 24 V, 12 V and 5 V power supplies, and a control panel. The wiring diagrams were drawn in QElectroTech.</p>
+  </div>
 
-        <!-- 2. ARCHITECTURE MATÉRIELLE & SCHÉMAS -->
-        <section class="section" style="padding-top: 0;">
-            <h2 class="section-title" style="text-align: left;" data-i18n="triage_arch_heading">2. Architecture Système, PCB KiCad &amp; Câblage QElectroTech</h2>
+  <div class="figure-row">
+    <figure>
+      <img src="../assets/img/triage-arm.jpg" width="1600" height="1213" alt="Brazo robótico de tres servos junto a la entrada de pelotas" loading="lazy">
+      <figcaption>
+        <span data-l="es">El brazo junto a la entrada de pelotas y el sensor.</span>
+        <span data-l="fr">Le bras à côté de l'entrée des balles et du capteur.</span>
+        <span data-l="en">The arm next to the ball inlet and the sensor.</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/triage-cabinet.jpg" width="1400" height="1050" alt="Armario eléctrico con autómata WAGO CC100, disyuntor y fuentes de alimentación" loading="lazy">
+      <figcaption>
+        <span data-l="es">El armario: disyuntor, fuentes de alimentación y el WAGO CC100.</span>
+        <span data-l="fr">L'armoire : disjoncteur, alimentations et WAGO CC100.</span>
+        <span data-l="en">The cabinet: breaker, power supplies and the WAGO CC100.</span>
+      </figcaption>
+    </figure>
+  </div>
 
-            <div class="schematics-grid">
-                <div class="schematic-card">
-                    <h3 class="box-title" style="font-size: 1.2rem; justify-content: center;">
-                        <i class="bi bi-motherboard"></i> <span data-i18n="triage_kicad1_title">Carte Principale Zumo ESP32 (KiCad)</span>
-                    </h3>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="triage_kicad1_desc">
-                        Conception du PCB sous KiCad avec carte de développement ESP32, régulateur 7805, boutons poussoirs IHM, potentiomètre et connecteurs Omnimate.
-                    </p>
-                    <img src="../assets/main_pcb_real.jpg" alt="PCB Principale Zumo ESP32 Real" class="schematic-img-small" style="object-fit: cover; max-height: 280px; padding: 0;">
-                </div>
+  <figure class="drawing narrow">
+    <img src="../assets/img/triage-wiring.jpg" width="1252" height="848" alt="Esquema eléctrico de alimentación del armario" loading="lazy">
+    <figcaption>
+      <span data-l="es">Esquema de alimentación del armario (QElectroTech).</span>
+      <span data-l="fr">Schéma d'alimentation de l'armoire (QElectroTech).</span>
+      <span data-l="en">Cabinet power supply diagram (QElectroTech).</span>
+    </figcaption>
+  </figure>
 
-                <div class="schematic-card">
-                    <h3 class="box-title" style="font-size: 1.2rem; justify-content: center;">
-                        <i class="bi bi-motherboard"></i> <span data-i18n="triage_kicad2_title">Carte Interface Capteur de Couleur (KiCad)</span>
-                    </h3>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="triage_kicad2_desc">
-                        PCB développé sous KiCad hébergeant l'ESP32 dédié au traitement d'image/couleur I2C et la conversion vers les entrées d'automate WAGO.
-                    </p>
-                    <img src="../assets/triage_p20_img1.jpeg" alt="PCB Capteur Couleur ESP32 KiCad" class="schematic-img-small">
-                </div>
-            </div>
-        </section>
+  <nav class="next">
+    <a href="robotics-festival.html">
+      <span data-l="es">Siguiente: Robot para el Festival de robótica de Cachan →</span>
+      <span data-l="fr">Suivant : Robot pour le Festival de robotique de Cachan →</span>
+      <span data-l="en">Next: Robot for the Cachan Robotics Festival →</span>
+    </a>
+  </nav>
 
-        <!-- 3. SPÉCIFICATIONS TECHNIQUES & ALGORITHME -->
-        <section class="section" style="padding-top: 0;">
-            <h2 class="section-title" style="text-align: left;" data-i18n="triage_bottom_specs_heading">3. Spécifications Techniques & Code C++ / PlatformIO</h2>
-            
-            <div class="specs-grid">
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-cpu-fill"></i> <span data-i18n="triage_spec1_title">Microcontrôleur ESP32 & PlatformIO</span>
-                    </div>
-                    <p data-i18n="triage_spec1_desc">Développement sous Visual Studio Code avec PlatformIO (Framework Arduino C++). Algorithme de suivi de ligne autonome par reflexión infrarouge (4x CNY70) et régulation de vitesse.</p>
-                </div>
+</main>
 
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-box-fill"></i> <span data-i18n="triage_spec2_title">Support de Balle SolidWorks 3D</span>
-                    </div>
-                    <p data-i18n="triage_spec2_desc">Conception sous SolidWorks et impression 3D FDM d'un entonnoir de réception de balle sur le châssis Zumo, intégrant un capteur optique d'embouchure.</p>
-                </div>
+<footer class="site-footer wrap">
+  <ul>
+    <li><a href="mailto:emmanuelcoignardfr@gmail.com">emmanuelcoignardfr@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/emmanuel-coignard-9929b7442/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="../assets/Emmanuel_Coignard_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+  </ul>
+</footer>
 
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-robot"></i> <span data-i18n="triage_spec3_title">Servomoteurs Industriels Dynamixel</span>
-                    </div>
-                    <p data-i18n="triage_spec3_desc">3 servomoteurs à communication série et pont RS485 vers TTL assurant la rotation de base, l'élévation d'épaule/coude et l'ouverture/fermeture de la pince (Gripper).</p>
-                </div>
-
-                <div class="spec-box">
-                    <div class="spec-box-title">
-                        <i class="bi bi-palette-fill"></i> <span data-i18n="triage_spec4_title">Discrimination Optique de Couleur</span>
-                    </div>
-                    <p data-i18n="triage_spec4_desc">Analyse spectrale via le capteur I2C U009 décodée en 4 combinaisons logiques (Pas de balle = 00, Verte = 10, Bleue = 01, Rouge = 11) envoyées au WAGO CC100.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-brand">Emmanuel Coignard</div>
-            <p data-i18n="footer_text">© 2026 Emmanuel Coignard. Tous droits réservés.</p>
-        </div>
-    </footer>
-
-    <script src="../app.js"></script>
 </body>
 </html>
