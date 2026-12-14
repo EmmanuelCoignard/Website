@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The British Invasion timeline</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Monoton&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--choc:#2e1a0f;--deep:#22130b;--brown:#4a2c1a;--org:#a8461a;--org2:#7a3010;--sun:#dba22a;--rose:#c8553d;--cream:#f1e0bf;--teal:#2f5a63;--ink:#2a170e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--deep);color:var(--cream);font:26px/1.4 "Josefin Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0 0 .5em}
+img{display:block;max-width:100%}
+
+#world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.65,0,.3,1)}
+.still #world{transition:none}
+
+/* title */
+.title{position:absolute;left:0;top:0;height:800px;background:var(--choc)}
+.tin{position:absolute;top:90px;width:1900px;display:grid;grid-template-columns:minmax(0,1fr) 820px;gap:110px;align-items:center}
+.kick{display:inline-block;font-weight:700;background:var(--sun);color:var(--ink);padding:.3em .9em .15em;border-radius:99px;font-size:28px}
+h1{font-size:150px;color:var(--sun);text-shadow:6px 6px 0 var(--org2);margin:.3em 0 .15em}
+.sub{font-family:Shrikhand,serif;font-size:54px;line-height:1.1;text-shadow:4px 4px 0 var(--org);margin-bottom:.6em}
+.by{font-size:34px;font-weight:700}
+.by b{color:var(--sun)}
+.shot{position:relative}
+.tv{border:14px solid var(--cream);border-radius:34px;overflow:hidden;box-shadow:16px 16px 0 var(--sun),32px 32px 0 var(--org)}
+.tv img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%;filter:sepia(.22) saturate(.9)}
+.rec{position:absolute;left:-90px;bottom:-90px;width:260px;height:260px}
+.spin{transform-box:view-box;transform-origin:260px 260px;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shot figcaption{position:absolute;right:0;bottom:-74px;background:var(--cream);color:var(--ink);font-weight:700;font-size:22px;padding:.4em 1em .25em;border-radius:99px}
+
+/* rows */
+.row{position:absolute;left:0;height:1100px}
+.band{position:absolute;top:0;height:100%}
+.spine{position:absolute;left:0;width:100%;top:539px;height:22px;background:repeating-linear-gradient(90deg,var(--cream) 0 30px,var(--rose) 30px 60px);border-block:4px solid var(--ink);z-index:1}
+.era{position:absolute;width:420px;text-align:center;z-index:2}
+.era h2{font-size:60px;color:var(--sun);margin-bottom:24px}
+.era p{font-size:26px;margin-top:24px;font-weight:600}
+.yr{width:210px;height:210px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle,var(--sun) 0 34%,transparent 34.6%),repeating-radial-gradient(circle,#1b0f0a 0 3px,#35231a 3px 5px);box-shadow:0 0 0 7px var(--cream),10px 12px 0 7px rgba(0,0,0,.3);font-family:Shrikhand,serif;color:var(--ink);font-size:30px;line-height:1}
+.e-org h2{color:var(--cream);text-shadow:4px 4px 0 var(--ink)}
+.e-sun{color:var(--ink)}.e-sun h2{color:var(--ink)}
+
+.card{position:absolute;background:var(--cream);color:var(--ink);border-radius:30px;padding:26px 32px 28px;box-shadow:10px 10px 0 rgba(0,0,0,.3);z-index:2;cursor:pointer;transition:outline-color .3s}
+.card::after{content:"";position:absolute;left:54px;width:12px;height:50px;background:var(--cream)}
+.card::before{content:"";position:absolute;left:40px;width:40px;height:40px;border-radius:50%;background:var(--sun);border:6px solid var(--ink);z-index:3}
+.card.top::after{top:100%}.card.top::before{top:calc(100% + 30px)}
+.card.bot::after{bottom:100%}.card.bot::before{bottom:calc(100% + 30px)}
+.card.on{outline:8px solid var(--sun);outline-offset:6px}
+.when{display:inline-block;font-weight:700;background:var(--ink);color:var(--sun);border-radius:99px;padding:.3em .9em .15em;font-size:24px}
+.card h3{font-size:44px;color:var(--org);margin:.25em 0 .3em}
+.kw{list-style:none;margin:0;padding:0}
+.kw li{padding-left:34px;position:relative;margin:.2em 0}
+.kw li::before{content:"";position:absolute;left:2px;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--rose)}
+.kw b{color:var(--org2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:.5em}
+.chips span{background:var(--sun);font-weight:700;border-radius:99px;padding:.3em .8em .15em;font-size:24px}
+.big{font-family:Monoton,Shrikhand,sans-serif;font-size:80px;line-height:1;color:var(--org);display:block;margin:.1em 0}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center}
+.pc img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;filter:sepia(.22) saturate(.9)}
+.pc.wide{grid-template-columns:minmax(0,1fr) 400px}
+.pc.pan{grid-template-columns:minmax(0,1fr) 400px}
+.pc.pan img{aspect-ratio:auto}
+.cap{font-size:19px;opacity:.8;margin-top:.4em}
+.tvs{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;width:400px;margin:.3em 0}
+.tvs svg{width:100%;height:auto;color:#cdb48c}
+.tvs svg.on{color:var(--rose)}
+.bars{display:grid;gap:8px;margin-top:.5em}
+.bar{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:12px;font-size:22px}
+.bar i{display:block;height:24px;border-radius:0 99px 99px 0;background:var(--rose)}
+.bar.s i{background:var(--org);min-width:6px}
+.top5{list-style:none;margin:.4em 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.top5 li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;background:#fff6e2;border:3px solid var(--ink);border-radius:99px;padding:3px 18px 3px 4px;font-family:Shrikhand,serif;font-size:25px}
+.top5 li:first-child{background:var(--sun)}
+.top5 i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 8%,var(--sun) 9% 34%,#1b0f0a 35%)}
+.top5 em{font-style:normal;color:var(--org)}
+.roundel{float:right;width:96px;height:96px;margin:-4px -6px 0 12px}
+.roundel text{font-family:Shrikhand,serif;font-size:21px;fill:#fff}
+.close{font-family:Shrikhand,serif;font-size:36px;line-height:1.15;color:var(--org);margin-top:.7em}
+.name{font-family:Shrikhand,serif;font-size:58px;line-height:1.05;color:var(--org);margin:.15em 0 .4em}
+.src{font-size:18px;opacity:.75;margin:0}
+
+/* controls */
+#ui{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;align-items:center;z-index:9}
+#ui button{font:700 16px "Josefin Sans",system-ui,sans-serif;min-height:44px;min-width:44px;padding:.4em 1em .25em;border-radius:99px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);cursor:pointer}
+#ui button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+#count{font:700 15px "Josefin Sans",system-ui,sans-serif;background:var(--ink);color:var(--sun);border-radius:99px;padding:.5em .9em .35em}
+.hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--sun);color:var(--ink);font-weight:700;font-size:17px;padding:.55em 1.2em .4em;border-radius:99px;z-index:9;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+body:not(.ov) .hint{opacity:0}
+body.ov #world{cursor:zoom-in}
+.ov .card.on{outline-color:transparent}
+@media(max-width:700px){.hint{font-size:14px;bottom:72px}}
+@media(prefers-reduced-motion:reduce){#world{transition:none}.spin{animation:none}}
+</style>
+</head>
+<body class="ov still">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="tv" viewBox="0 0 60 56">
+   <path d="M22 4 30 12 38 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+   <rect x="3" y="12" width="54" height="38" rx="8" fill="#2a170e"/>
+   <rect x="8" y="17" width="34" height="28" rx="6" fill="currentColor"/>
+   <circle cx="50" cy="24" r="3" fill="#f1e0bf"/><circle cx="50" cy="34" r="3" fill="#f1e0bf"/>
+  </symbol>
+  <symbol id="roundel" viewBox="0 0 72 72">
+   <circle cx="36" cy="36" r="34" fill="#1f3f8f" stroke="#2a170e" stroke-width="3"/>
+   <circle cx="36" cy="36" r="24" fill="#fff"/>
+   <circle cx="36" cy="36" r="16" fill="#c8202a"/>
+  </symbol>
+ </defs>
+</svg>
+
+<main id="world">
+
+ <header class="title" id="title">
+  <div class="tin" id="tin">
+   <div>
+    <span class="kick">A timeline, 1950s to 1970</span>
+    <h1>The British Invasion</h1>
+    <p class="sub">How British bands invaded America during the 60s</p>
+    <p class="by">A presentation by <b>Emmanuel Coignard</b></p>
+   </div>
+   <figure class="shot" style="margin:0">
+    <div class="tv"><img src="/beatles/img/arrival.webp" alt="The Beatles waving in front of a Pan Am jet after landing at JFK Airport, surrounded by photographers and police"></div>
+    <svg class="rec" viewBox="76 76 368 368" aria-hidden="true">
+     <defs>
+      <clipPath id="lab"><circle cx="260" cy="260" r="64"/></clipPath>
+      <clipPath id="ujs"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="ujt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <radialGradient id="vin" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3d2a22"/><stop offset="1" stop-color="#140a07"/></radialGradient>
+     </defs>
+     <g class="spin">
+      <circle cx="260" cy="260" r="178" fill="url(#vin)" stroke="#f1e0bf" stroke-width="6"/>
+      <g id="grooves" fill="none" stroke="#4d3a30" stroke-width="1.4"></g>
+      <circle cx="260" cy="260" r="64" fill="#012169"/>
+      <g clip-path="url(#lab)"><svg x="160" y="210" width="200" height="100" viewBox="0 0 60 30" preserveAspectRatio="none">
+       <g clip-path="url(#ujs)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ujt)" stroke="#C8102E" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+       </g>
+      </svg></g>
+      <circle cx="260" cy="260" r="64" fill="none" stroke="#dba22a" stroke-width="5"/>
+      <circle cx="260" cy="260" r="6" fill="#f1e0bf"/>
+     </g>
+    </svg>
+    <figcaption>The Beatles land in New York, 7 February 1964</figcaption>
+   </figure>
+  </div>
+ </header>
+
+ <div class="row">
+  <div class="spine"></div>
+
+  <div class="era" data-bg="brown">
+   <h2>Before the invasion</h2>
+   <div class="yr">1950s<br>to 1963</div>
+   <p>American records, British kids</p>
+  </div>
+  <article class="card" data-w="600">
+   <span class="when">1950s</span>
+   <h3>Records cross the Atlantic</h3>
+   <p>British teens copy American rock and roll.</p>
+   <div class="chips"><span>Chuck Berry</span><span>Little Richard</span><span>Buddy Holly</span><span>Muddy Waters</span><span>Elvis</span></div>
+  </article>
+  <article class="card" data-w="560">
+   <span class="when">1957 to 1962</span>
+   <h3>US rock stalls</h3>
+   <ul class="kw"><li><b>Elvis</b> drafted into the army</li><li><b>Buddy Holly</b> dies (1959)</li><li><b>Chuck Berry</b> goes to prison</li><li><b>Little Richard</b> turns to gospel</li></ul>
+  </article>
+  <article class="card" data-w="560">
+   <span class="when">1962 to 1963</span>
+   <h3>Beatlemania in Britain</h3>
+   <ul class="kw"><li><b>“Love Me Do”</b> (Oct 1962)</li><li>Biggest band in the UK</li><li>Press invents the word <b>“Beatlemania”</b></li></ul>
+  </article>
+  <article class="card" data-w="600">
+   <span class="when">Nov to Dec 1963</span>
+   <h3>America is ready</h3>
+   <ul class="kw"><li><b>JFK shot</b>, 22 Nov: a nation in mourning</li><li><b>$40,000</b> Capitol ad campaign</li><li>“The Beatles are coming!”</li></ul>
+  </article>
+
+  <div class="era" data-bg="deep">
+   <h2>The invasion</h2>
+   <div class="yr">1964</div>
+   <p>The Beatles land, America goes wild</p>
+  </div>
+  <article class="card" data-w="780">
+   <div class="pc">
+    <div>
+     <span class="when">1 to 7 Feb 1964</span>
+     <h3>Touchdown</h3>
+     <span class="big">3,000+</span>
+     <ul class="kw"><li>fans at <b>JFK Airport</b></li><li>Already <b>No. 1</b>: “I Want to Hold Your Hand”</li></ul>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/london-airport.jpg" alt="John Lennon and Ringo Starr in front of a huge crowd of fans at London Airport"><figcaption class="cap">Fans at London Airport, 1964</figcaption></figure>
+   </div>
+  </article>
+  <article class="card" data-w="900">
+   <div class="pc wide">
+    <div>
+     <span class="when">9 Feb 1964</span>
+     <h3>The Ed Sullivan Show</h3>
+     <span class="big">73M</span>
+     <p><b>viewers</b>: about 4 in 10 Americans</p>
+     <div class="tvs" aria-label="4 of 10 television sets lit"><svg class="on" viewBox="0 0 60 56"><use href="#tv"/></svg><svg class="on" viewBox="0 0 60 56"><use href="#tv"/></svg><svg class="on" viewBox="0 0 60 56"><use href="#tv"/></svg><svg class="on" viewBox="0 0 60 56"><use href="#tv"/></svg><svg viewBox="0 0 60 56"><use href="#tv"/></svg><svg viewBox="0 0 60 56"><use href="#tv"/></svg><svg viewBox="0 0 60 56"><use href="#tv"/></svg><svg viewBox="0 0 60 56"><use href="#tv"/></svg><svg viewBox="0 0 60 56"><use href="#tv"/></svg><svg viewBox="0 0 60 56"><use href="#tv"/></svg></div>
+     <div class="bars"><div class="bar"><span>50,000 requests</span><i style="width:100%"></i></div><div class="bar s"><span>728 seats</span><i style="width:1.5%"></i></div></div>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/ed-sullivan.jpg" alt="The Beatles performing on The Ed Sullivan Show set, seen past a TV camera"><figcaption class="cap">Audience: Nielsen ratings</figcaption></figure>
+   </div>
+  </article>
+  <article class="card" data-w="820">
+   <span class="when">4 Apr 1964</span>
+   <h3>They own the top 5</h3>
+   <ol class="top5" aria-label="Billboard Hot 100, week of 4 April 1964"><li><i></i>Can’t Buy Me Love<em>#1</em></li><li><i></i>Twist and Shout<em>#2</em></li><li><i></i>She Loves You<em>#3</em></li><li><i></i>I Want to Hold Your Hand<em>#4</em></li><li><i></i>Please Please Me<em>#5</em></li><li style="background:var(--ink);color:var(--sun)"><i></i>+ 12 songs on the Hot 100<em></em></li></ol>
+  </article>
+  <article class="card" data-w="780">
+   <div class="pc">
+    <div>
+     <span class="when">Jun 1964</span>
+     <h3>The Rolling Stones</h3>
+     <ul class="kw"><li>First <b>US tour</b></li><li>The <b>bad boys</b> vs the clean-cut Beatles</li><li>Named after a <b>Muddy Waters</b> song</li></ul>
+    </div>
+    <img src="/beatles/img/stones.webp" alt="The Rolling Stones in a 1960s TV studio, smiling, with guitars">
+   </div>
+  </article>
+  <article class="card" data-w="840">
+   <div class="pc">
+    <div>
+     <span class="when">Autumn 1964</span>
+     <h3>The wave follows</h3>
+     <ul class="kw"><li><b>The Animals</b>: “House of the Rising Sun”, No. 1</li><li><b>The Kinks</b>: “You Really Got Me”, No. 7</li><li>Razor-slashed amp = <b>fuzz guitar</b></li></ul>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/kinks.jpg" alt="The four members of the Kinks posing in 1965"><figcaption class="cap">The Kinks, 1965</figcaption></figure>
+   </div>
+  </article>
+ </div>
+
+ <div class="row">
+  <div class="spine"></div>
+
+  <div class="era e-org" data-bg="org">
+   <h2>Bigger and louder</h2>
+   <div class="yr">1965</div>
+   <p>Stadiums, and America answers back</p>
+  </div>
+  <article class="card" data-w="800">
+   <div class="pc">
+    <div>
+     <span class="when">Jun 1965</span>
+     <h3>America answers</h3>
+     <ul class="kw"><li><b>The Byrds</b>: “Mr. Tambourine Man”, No. 1</li><li>12-string sound copied from <b>George Harrison</b></li></ul>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/byrds.jpg" alt="The five members of the Byrds in dark suits, 1965"><figcaption class="cap">The Byrds, 1965</figcaption></figure>
+   </div>
+  </article>
+  <article class="card" data-w="560">
+   <span class="when">Jul 1965</span>
+   <svg class="roundel" viewBox="0 0 72 72" aria-hidden="true"><use href="#roundel"/><text x="36" y="43" text-anchor="middle">#1</text></svg>
+   <h3>“Satisfaction”</h3>
+   <ul class="kw"><li>Rolling Stones’ first <b>US No. 1</b></li><li><b>4 weeks</b> at the top</li></ul>
+  </article>
+  <article class="card" data-w="600">
+   <span class="when">15 Aug 1965</span>
+   <h3>Shea Stadium</h3>
+   <span class="big">55,600</span>
+   <ul class="kw"><li>fans (about): <b>first stadium rock concert</b></li><li>Screams drown out the music</li></ul>
+  </article>
+
+  <div class="era" data-bg="teal">
+   <h2>The sound changes</h2>
+   <div class="yr">1966</div>
+   <p>From screaming fans to the studio</p>
+  </div>
+  <article class="card" data-w="820">
+   <div class="pc">
+    <div>
+     <span class="when">Dec 1965 to May 1966</span>
+     <h3>Albums become art</h3>
+     <ul class="kw"><li>Beatles: <b><i>Rubber Soul</i></b></li><li>Beach Boys reply: <b><i>Pet Sounds</i></b></li><li>America and Britain now trade ideas</li></ul>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/beachboys.jpg" alt="The Beach Boys seated in front of a wall of gold records"><figcaption class="cap">The Beach Boys, 1967</figcaption></figure>
+   </div>
+  </article>
+  <article class="card" data-w="560">
+   <span class="when">29 Aug 1966</span>
+   <h3>The last concert</h3>
+   <ul class="kw"><li><b>Candlestick Park</b>, San Francisco</li><li>Beatles <b>quit touring</b> for good</li></ul>
+  </article>
+
+  <div class="era e-sun" data-bg="sun">
+   <h2>Invaders to legends</h2>
+   <div class="yr">1967<br>to 1970</div>
+   <p>The British bands rule rock</p>
+  </div>
+  <article class="card" data-w="820">
+   <div class="pc pan">
+    <div>
+     <span class="when">Jun 1967</span>
+     <h3><i>Sgt. Pepper</i></h3>
+     <ul class="kw"><li>Soundtrack of the <b>Summer of Love</b></li><li>Bright <b>psychedelic</b> uniforms</li></ul>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/sgtpepper.jpg" alt="The four Beatles in colourful satin military uniforms against a yellow background"><figcaption class="cap">Sgt. Pepper photo shoot, 1967</figcaption></figure>
+   </div>
+  </article>
+  <article class="card" data-w="860">
+   <div class="pc pan">
+    <div>
+     <span class="when">1967 to 1969</span>
+     <h3>The Who</h3>
+     <ul class="kw"><li>Smash guitars at <b>Monterey Pop</b></li><li>“I Can See for Miles”, <b>No. 9</b></li><li>Rock opera <b><i>Tommy</i></b> + <b>Woodstock</b></li></ul>
+    </div>
+    <figure style="margin:0"><img src="/beatles/img/who.jpg" alt="The Who holding gold records for their album Tommy"><figcaption class="cap">The Who get gold records for <i>Tommy</i>, 1970</figcaption></figure>
+   </div>
+  </article>
+  <article class="card" data-w="540">
+   <span class="when">Apr 1970</span>
+   <h3>The Beatles split</h3>
+   <ul class="kw"><li><b>Paul McCartney</b> leaves</li><li>End of an era, start of a legend</li></ul>
+  </article>
+
+  <div class="era" data-bg="choc">
+   <h2>The legacy</h2>
+   <div class="yr">Today</div>
+   <p>Rock became a two-way street</p>
+  </div>
+  <article class="card" data-w="720">
+   <h3>What stayed</h3>
+   <div class="chips"><span>Bands write their own songs</span><span>Two guitars, bass, drums</span><span>Mop-tops</span><span>Mod fashion</span><span>Stadium concerts</span><span>The album as art</span></div>
+   <p class="close">Rock and roll was born in America. Britain gave it back, louder.</p>
+  </article>
+  <article class="card" data-w="560">
+   <h3>Thank you!</h3>
+   <p>A presentation by</p>
+   <p class="name">Emmanuel Coignard</p>
+   <p class="src">Sources: Billboard Hot 100 archives; Nielsen ratings; press reports of the time. Crowd sizes are estimates.</p>
+   <p class="src">Photos of the Kinks, the Byrds, the Beach Boys, the Sgt. Pepper shoot and the Who: Wikimedia Commons, public domain.</p>
+  </article>
+ </div>
+</main>
+
+<p class="hint">Left click to zoom in and go forward · right click to go back · Esc for the big picture</p>
+<div id="ui">
+ <span id="count"></span>
+ <button id="bo" type="button">Big picture</button>
+ <button id="bp" type="button" aria-label="Previous">←</button>
+ <button id="bn" type="button" aria-label="Next">→</button>
+</div>
+
+<script>
+{
+ const TH=800,RH=1100,SY=550;
+ const world=document.getElementById('world');
+ const title=document.getElementById('title'), tin=document.getElementById('tin');
+ const rows=[...document.querySelectorAll('.row')];
+ const count=document.getElementById('count');
+ let W=0,H=0,stops=[],idx=0,mode='ov',cam={s:1,x:0,y:0};
+
+ const gr=document.getElementById('grooves');
+ let gs='';for(let r=74;r<=172;r+=6)gs+=`<circle cx="260" cy="260" r="${r}"/>`;
+ gr.innerHTML=gs;
+
+ function layout(){
+  stops=[{el:tin,x:0,y:TH/2,w:1900,h:TH}];
+  rows.forEach((row,ri)=>{
+   const top=TH+ri*RH;
+   row.style.top=top+'px';
+   row.querySelectorAll('.band').forEach(b=>b.remove());
+   let last=[0,0],prevX=-1e9,side=0;const bands=[];
+   for(const el of [...row.children]){
+    if(el.classList.contains('era')){
+     const x=Math.max(last[0],last[1])+90;
+     el.style.left=x+'px';
+     const yr=el.querySelector('.yr');
+     el.style.top=(SY-yr.offsetTop-yr.offsetHeight/2)+'px';
+     bands.push({x:bands.length?x-60:0,c:el.dataset.bg});
+     last=[x+el.offsetWidth+10,x+el.offsetWidth+10];prevX=-1e9;side=0;
+    }else if(el.classList.contains('card')){
+     const w=+el.dataset.w||560;
+     el.style.width=w+'px';
+     const x=Math.max(last[side]+70,prevX+320);
+     el.style.left=x+'px';
+     el.classList.toggle('top',side===0);el.classList.toggle('bot',side===1);
+     const h=el.offsetHeight;
+     el.style.top=(side===0?SY-50-h:SY+50)+'px';
+     last[side]=x+w;prevX=x;side^=1;
+     stops.push({el,x:x+w/2,y:top+SY,w,h:RH});
+    }
+   }
+   row._bands=bands;row._end=Math.max(last[0],last[1])+140;
+  });
+  W=Math.max(2130,...rows.map(r=>r._end));H=TH+rows.length*RH;
+  title.style.width=W+'px';
+  tin.style.left=((W-1900)/2)+'px';stops[0].x=W/2;
+  world.style.width=W+'px';world.style.height=H+'px';
+  rows.forEach(row=>{
+   row.style.width=W+'px';
+   row._bands.forEach((b,i)=>{
+    const d=document.createElement('div');d.className='band';
+    const nx=i+1<row._bands.length?row._bands[i+1].x:W;
+    d.style.left=b.x+'px';d.style.width=(nx-b.x)+'px';d.style.background=`var(--${b.c})`;
+    row.prepend(d);
+   });
+  });
+ }
+
+ function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`}
+ function clampCam(){
+  const vw=innerWidth,vh=innerHeight;
+  if(W*cam.s>vw)cam.x=Math.min(0,Math.max(vw-W*cam.s,cam.x));else cam.x=(vw-W*cam.s)/2;
+  if(H*cam.s>vh)cam.y=Math.min(0,Math.max(vh-H*cam.s,cam.y));else cam.y=(vh-H*cam.s)/2;
+ }
+ function mark(){
+  stops.forEach((st,i)=>st.el.classList.toggle('on',i===idx&&mode==='zoom'));
+  count.textContent=`${idx+1} / ${stops.length}`;count.hidden=mode==='ov';
+ }
+ function overview(){
+  mode='ov';document.body.classList.add('ov');
+  cam.s=Math.min(innerWidth/W,innerHeight/H)*.96;
+  cam.x=(innerWidth-W*cam.s)/2;cam.y=(innerHeight-H*cam.s)/2;
+  apply();mark();
+ }
+ function go(i){
+  idx=Math.max(0,Math.min(stops.length-1,i));
+  mode='zoom';document.body.classList.remove('ov');
+  const st=stops[idx];
+  cam.s=Math.min(innerHeight/(st.h+80),innerWidth/(Math.max(st.w,620)+180));
+  cam.x=innerWidth/2-st.x*cam.s;cam.y=innerHeight/2-st.y*cam.s;
+  clampCam();apply();mark();
+ }
+ const next=()=>{if(mode==='ov')go(idx);else if(idx===stops.length-1)overview();else go(idx+1)};
+ const prev=()=>{if(mode==='ov')go(idx);else go(idx-1)};
+ const refresh=()=>{mode==='ov'?overview():go(idx)};
+
+ // left click anywhere = forward, right click = back
+ document.addEventListener('click',e=>{if(e.target.closest('#ui'))return;next()});
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#ui'))return;e.preventDefault();prev()});
+ document.getElementById('bo').addEventListener('click',overview);
+ document.getElementById('bn').addEventListener('click',next);
+ document.getElementById('bp').addEventListener('click',prev);
+ addEventListener('keydown',e=>{
+  if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Escape'||k==='o'||k==='O'){e.preventDefault();overview()}
+ });
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{document.body.classList.add('still');refresh();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('still')))},120)});
+
+ layout();overview();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('still')));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.body.classList.add('still');layout();refresh();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('still')))});
+}
+</script>
+</body>
+</html>
